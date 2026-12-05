@@ -1,0 +1,4319 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thanh Trà BĐS | Đang tải...</title>
+  <meta name="description" content="Chi tiết bất động sản tại Thanh Trà BĐS - Chuyên mua bán nhà phố uy tín tại TP. Thủ Đức, TP.HCM.">
+  <link id="canonical-link" rel="canonical" href="">
+  
+  <!-- Favicon thương hiệu T. tinh tế và sang trọng -->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
+  <link rel="apple-touch-icon" href="/favicon-512.png">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta id="og-url" property="og:url" content="">
+  <meta id="og-title" property="og:title" content="Thanh Trà BĐS | Nhà Phố Thủ Đức Uy Tín">
+  <meta id="og-description" property="og:description" content="Chi tiết bất động sản tại Thanh Trà BĐS - Chuyên mua bán nhà phố uy tín tại TP. Thủ Đức, TP.HCM.">
+  <meta id="og-image" property="og:image" content="https://thanhtrabds.vercel.app/thumbnail.jpg">
+  <meta id="og-image-secure" property="og:image:secure_url" content="https://thanhtrabds.vercel.app/thumbnail.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Google Fonts với hỗ trợ 100% Tiếng Việt hoàn hảo (Be Vietnam Pro & Montserrat) - Tải bất đồng bộ không chặn render -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  </noscript>
+  
+  <!-- Trì hoãn nạp Google Tag Manager để tối ưu hóa tối đa điểm PageSpeed Mobile -->
+  <script>
+    (function() {
+      let gtmLoaded = false;
+      function loadGTM() {
+        if (gtmLoaded) return;
+        gtmLoaded = true;
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function() { dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-B1TZ24PBW0');
+
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = "https://www.googletagmanager.com/gtag/js?id=G-B1TZ24PBW0";
+        document.head.appendChild(script);
+      }
+
+      // Lắng nghe tương tác thực tế từ người dùng để kích hoạt tải Analytics
+      const triggerEvents = ['click', 'touchstart', 'scroll', 'mousemove'];
+      triggerEvents.forEach(event => {
+        window.addEventListener(event, loadGTM, { once: true, passive: true });
+      });
+
+      // Tự động kích hoạt sau 6 giây nếu không có bất kỳ tương tác nào
+      window.addEventListener('load', () => {
+        setTimeout(loadGTM, 6000);
+      });
+    })();
+  </script>
+  <script defer src="/js/sandbox-override.js"></script>
+  <script>
+    // Khởi tạo theme tức thì để tránh giật lag nhấp nháy giao diện Sáng/Tối
+    (function() {
+      const savedTheme = localStorage.getItem('app-theme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+  <!-- Global Styles Preload (Minified) -->
+  <link rel="preload" href="/css/style.min.css" as="style">
+  <link rel="stylesheet" href="/css/style.min.css">
+
+  <style>
+    .badge-noibat{position:absolute;top:10px;left:10px;z-index:2;color:#fff;
+    font-weight:700;font-size:12px;padding:4px 10px;border-radius:6px;
+    box-shadow:0 2px 6px rgba(0,0,0,.35);
+    background:linear-gradient(135deg,#f97316,#ea580c)}
+    .badge-noibat.gap-ban{background:linear-gradient(135deg,#ef4444,#b91c1c)}
+    .badge-noibat.gia-tot{background:linear-gradient(135deg,#22c55e,#15803d)}
+
+    /* Reset & Base Styles */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      position: relative;
+    }
+    
+    :root {
+      --primary: #f4a623;
+      --primary-hover: #ea580c;
+      --secondary: #f8f9fa;
+      --secondary-light: #f8f9fa;
+      --neutral-dark: #202124;
+      --neutral-muted: #5f6368;
+      --neutral-light: #f8f9fa;
+      --border: #dadce0;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+      --font: 'Be Vietnam Pro', 'Montserrat', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-sans: 'Be Vietnam Pro', 'Montserrat', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-serif: 'Be Vietnam Pro', 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --body-bg: #f8f9fa;
+      --card-bg: #ffffff;
+      --navbar-bg: #ffffff;
+      --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    :root[data-theme="dark"] {
+      --primary: #f4a623;
+      --primary-hover: #e09112;
+      --secondary: #282a2d;
+      --secondary-light: #282a2d;
+      --neutral-dark: #e8eaed;
+      --neutral-muted: #9aa0a6;
+      --neutral-light: #1a1a1a;
+      --border: #3c4043;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.6);
+      --body-bg: #1a1a1a;
+      --card-bg: #282a2d;
+      --navbar-bg: #282a2d;
+    }
+    
+    body {
+      font-family: var(--font);
+      background-color: var(--body-bg);
+      color: var(--neutral-dark);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+      box-sizing: border-box;
+    }
+
+    /* Header styling */
+    header {
+      background-color: var(--navbar-bg);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    header .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-badge {
+      background-color: var(--primary);
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 800;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-main {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: var(--neutral-dark);
+    }
+
+    .logo-sub {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .back-home-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--neutral-muted);
+      transition: all 0.2s ease;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background-color: var(--card-bg);
+      box-sizing: border-box;
+    }
+
+    .back-home-btn:hover {
+      color: var(--primary);
+      border-color: var(--primary);
+      background-color: var(--neutral-light);
+    }
+
+    /* Main layout */
+    main {
+      flex: 1;
+      padding: 20px 0 60px;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .grid-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: 24px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+
+    /* Left Column Details */
+    .details-column {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+
+    /* Right Column Sidebar */
+    .sidebar-column {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+
+    /* Card styling */
+    .card {
+      background-color: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    /* Gallery card */
+    .gallery-card {
+      padding: 0 !important;
+      overflow: hidden;
+      background-color: #0f172a;
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .main-image-container {
+      width: 100%;
+      max-width: 100%;
+      height: 440px;
+      aspect-ratio: 16 / 10;
+      position: relative;
+      background-color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+
+    .main-image {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      transition: opacity 0.2s ease;
+    }
+
+    .gallery-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(15, 23, 42, 0.6);
+      color: #ffffff;
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      z-index: 10;
+    }
+
+    .gallery-nav:hover {
+      background-color: rgba(15, 23, 42, 0.9);
+    }
+
+    .gallery-prev {
+      left: 16px;
+    }
+
+    .gallery-next {
+      right: 16px;
+    }
+
+    .image-counter {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      background-color: rgba(15, 23, 42, 0.75);
+      color: #ffffff;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 20px;
+      z-index: 10;
+    }
+
+    .thumbnail-container {
+      display: flex;
+      gap: 8px;
+      padding: 12px 14px;
+      background-color: var(--card-bg);
+      border-top: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .thumbnail {
+      width: 72px;
+      height: 54px;
+      border-radius: var(--radius-sm);
+      object-fit: cover;
+      cursor: pointer;
+      border: 2px solid transparent;
+      opacity: 0.6;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .thumbnail.active {
+      border-color: var(--primary);
+      opacity: 1;
+      transform: scale(1.05);
+    }
+
+    .thumbnail:hover {
+      opacity: 0.9;
+    }
+
+    /* Main Info Card */
+    .info-header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      white-space: normal;
+      word-break: break-word;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .badge-primary {
+      background-color: #ffedd5;
+      color: var(--primary);
+    }
+
+    .badge-secondary {
+      background-color: var(--secondary-light);
+      color: var(--secondary);
+    }
+
+    .property-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--neutral-dark);
+      line-height: 1.35;
+      word-break: break-word;
+      overflow-wrap: break-word;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .price-area-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+      margin: 10px 0 4px;
+      flex-wrap: wrap;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .info-item {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .info-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--neutral-muted);
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .info-value-large {
+      font-size: 24px;
+      font-weight: 800;
+      word-break: break-word;
+    }
+
+    .price-val {
+      color: var(--primary);
+    }
+
+    .area-val {
+      color: var(--neutral-dark);
+    }
+
+    .unit-price {
+      font-size: 13px;
+      color: var(--neutral-muted);
+      font-weight: 600;
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .address-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      color: var(--neutral-muted);
+      font-size: 14px;
+      margin-top: 10px;
+      word-break: break-word;
+      overflow-wrap: break-word;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .address-row i {
+      color: var(--primary);
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    /* Specs Grid styling */
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+
+    .spec-box {
+      background-color: var(--neutral-light);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+
+    .spec-icon-wrapper {
+      background-color: var(--secondary-light);
+      color: var(--secondary);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .spec-icon-wrapper.primary {
+      background-color: #ffedd5;
+      color: var(--primary);
+    }
+
+    .spec-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .spec-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--neutral-muted);
+      letter-spacing: 0.3px;
+    }
+
+    .spec-value {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--neutral-dark);
+    }
+
+    .spec-box-full {
+      grid-column: 1 / -1;
+      border: 1px solid rgba(34, 197, 94, 0.2);
+      background-color: rgba(34, 197, 94, 0.08);
+    }
+
+    .spec-box-full .spec-icon-wrapper {
+      background-color: rgba(34, 197, 94, 0.15);
+      color: #22c55e;
+    }
+
+    .spec-box-full .spec-value {
+      color: #22c55e;
+    }
+
+    /* Description styling */
+    .desc-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--neutral-dark);
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 6px;
+      width: fit-content;
+    }
+
+    .desc-text {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--neutral-dark);
+      white-space: pre-line;
+    }
+
+    /* Sidebar cards */
+    .contact-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      position: sticky;
+      top: 94px;
+    }
+
+    .agent-profile {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+    }
+
+    .agent-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background-color: var(--primary);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .agent-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .agent-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--neutral-dark);
+    }
+
+    .agent-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--neutral-muted);
+    }
+
+    .cta-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--primary);
+      color: #ffffff;
+      font-size: 15.5px;
+      font-weight: 700;
+      padding: 14px 20px;
+      border-radius: var(--radius-md);
+      border: none;
+      width: 100%;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 6px -1px rgba(234, 88, 12, 0.2);
+    }
+
+    .cta-button:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 10px -1px rgba(234, 88, 12, 0.3);
+    }
+
+    .zalo-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: #2563eb;
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      border: none;
+      width: 100%;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .zalo-button:hover {
+      background-color: #1d4ed8;
+      transform: translateY(-1px);
+    }
+
+    .commitment-list {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .commitment-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--neutral-muted);
+    }
+
+    .commitment-item i {
+      color: #16a34a;
+      flex-shrink: 0;
+    }
+
+    /* Fixed bottom CTA bar for mobile */
+    .mobile-cta-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: #ffffff;
+      box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.08);
+      padding: 10px 16px;
+      z-index: 99;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Footer styling */
+    footer {
+      background-color: var(--neutral-dark);
+      color: #94a3b8;
+      padding: 40px 0;
+      margin-top: auto;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      text-align: center;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-logo-badge {
+      background-color: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+    }
+
+    .copyright {
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    /* Loading and error overlay */
+    .state-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: #f1f5f9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .spinner {
+      border: 4px solid rgba(234, 88, 12, 0.1);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border-left-color: var(--primary);
+      animation: spin 1s linear infinite;
+      margin-bottom: 16px;
+    }
+
+    .state-message {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--neutral-muted);
+      max-width: 400px;
+      margin-bottom: 20px;
+    }
+
+    .overlay-btn {
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+
+    .overlay-btn:hover {
+      background-color: var(--primary-hover);
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Responsive */
+    @media (max-width: 991px) {
+      .grid-layout {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 16px !important;
+        width: 100% !important;
+      }
+
+      .main-image-container {
+        height: auto !important;
+        aspect-ratio: 16 / 10 !important;
+        max-height: 380px !important;
+      }
+
+      .sidebar-column {
+        margin-bottom: 75px !important; /* space for mobile cta bar */
+      }
+
+      .mobile-cta-bar {
+        display: flex !important;
+        gap: 8px !important;
+        padding: 8px 12px !important;
+        box-sizing: border-box !important;
+      }
+
+      .mobile-cta-bar .cta-button {
+        flex: 1;
+        padding: 12px 10px;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+
+      .mobile-cta-bar .zalo-button {
+        flex: 1;
+        margin-top: 0;
+        padding: 12px 10px;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+
+      .contact-card {
+        display: none !important; /* hidden on sidebar, handled by bottom bar */
+      }
+
+      .ai-chat-trigger {
+        bottom: 74px !important;
+        right: 12px !important;
+        width: 48px !important;
+        height: 48px !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-fb-btn {
+        display: none !important;
+      }
+
+      .btn-submit-text {
+        display: none;
+      }
+
+      .btn-nav-submit-prop {
+        padding: 8px 10px !important;
+        border-radius: 50% !important;
+        width: 36px !important;
+        height: 36px !important;
+        justify-content: center !important;
+      }
+
+      .btn-nav-submit-prop svg {
+        width: 16px !important;
+        height: 16px !important;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 10px !important;
+      }
+
+      header .header-content {
+        height: 56px !important;
+      }
+
+      .brand-logo-container {
+        width: 34px !important;
+        height: 34px !important;
+        border-radius: 8px !important;
+      }
+
+      .brand-logo-svg {
+        width: 20px !important;
+        height: 20px !important;
+      }
+
+      .brand-vertical-divider {
+        height: 24px !important;
+        margin: 0 6px !important;
+      }
+
+      .brand-name-title {
+        font-size: 14.5px !important;
+      }
+
+      .brand-name-bds {
+        font-size: 8px !important;
+        letter-spacing: 3px !important;
+      }
+
+      .brand-name-sub {
+        display: none !important;
+      }
+
+      .header-actions {
+        gap: 6px !important;
+      }
+
+      .header-btn-submit {
+        display: none !important;
+      }
+
+      .back-home-btn {
+        padding: 6px 10px !important;
+        font-size: 13px !important;
+      }
+
+      .main-image-container {
+        height: 240px !important;
+      }
+
+      .price-area-row {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 10px !important;
+        padding: 10px 0 !important;
+        width: 100% !important;
+      }
+
+      .info-item {
+        width: 100% !important;
+      }
+
+      .property-title {
+        font-size: 17.5px !important;
+        line-height: 1.35 !important;
+        word-break: break-word !important;
+        overflow-wrap: break-word !important;
+      }
+
+      .specs-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+      }
+
+      .spec-box {
+        padding: 8px 10px !important;
+        gap: 8px !important;
+      }
+
+      .spec-icon-wrapper {
+        width: 30px !important;
+        height: 30px !important;
+      }
+
+      .spec-icon-wrapper i, .spec-icon-wrapper svg {
+        width: 15px !important;
+        height: 15px !important;
+      }
+
+      .spec-label {
+        font-size: 8.5px !important;
+      }
+
+      .spec-value {
+        font-size: 12px !important;
+      }
+
+      .card {
+        padding: 14px !important;
+        border-radius: 12px !important;
+      }
+
+      .gallery-card {
+        padding: 0 !important;
+      }
+
+      .info-action-row {
+        flex-direction: column !important;
+        gap: 8px !important;
+      }
+
+      .info-action-row button {
+        width: 100% !important;
+        min-width: 0 !important;
+      }
+
+      #priceComparisonBox {
+        padding: 10px 12px !important;
+        font-size: 13px !important;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .back-home-text {
+        display: none;
+      }
+      .header-back-btn {
+        padding: 0 !important;
+        width: 34px !important;
+        height: 34px !important;
+        border-radius: 50% !important;
+        justify-content: center !important;
+      }
+    }
+
+    /* --- TOAST NOTIFICATION --- */
+    .toast-notification {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      z-index: 1100;
+      background-color: #065f46;
+      color: #fff;
+      padding: 16px 24px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      transform: translateX(120%);
+      transition: all 0.3s ease;
+      border-left: 5px solid #34d399;
+    }
+
+    .toast-notification.show {
+      transform: translateX(0);
+    }
+
+    /* --- CHATBOX AI CONSULTANT (CỐ ĐỊNH GÓC DƯỚI PHẢI) --- */
+    .ai-chat-trigger {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), #fdba74);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 30px rgba(10, 31, 61, 0.4);
+      z-index: 1000;
+      border: 2px solid #f97316;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .ai-chat-trigger:hover {
+      transform: scale(1.1) rotate(5deg);
+      box-shadow: 0 12px 35px rgba(10, 31, 61, 0.5);
+    }
+
+    .pulse-ring {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 2px solid #f97316;
+      animation: pulseAnimation 2s infinite;
+    }
+
+    .ai-chat-window {
+      position: fixed;
+      bottom: 96px;
+      right: 24px;
+      width: 380px;
+      height: 520px;
+      background-color: #fff;
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 1040;
+      opacity: 0;
+      transform: translateY(30px) scale(0.9);
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .ai-chat-window.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .chat-header {
+      background-color: var(--primary);
+      color: #fff;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #f97316;
+    }
+
+    .chat-header-profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .chat-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fbbf24;
+      border: 1px solid rgba(249, 115, 22, 0.4);
+    }
+
+    .chat-header-title h5 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      margin: 0;
+    }
+
+    .chat-header-status {
+      font-size: 11px;
+      color: #fed7aa;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 600;
+    }
+
+    .chat-status-dot {
+      width: 6px;
+      height: 6px;
+      background-color: #22c55e;
+      border-radius: 50%;
+    }
+
+    .chat-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .chat-actions button {
+      background: none;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.2s;
+    }
+
+    .chat-actions button:hover {
+      color: #fbbf24;
+    }
+
+    /* CẤU HÌNH API KEY */
+    .chat-key-setup {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      text-align: center;
+      background-color: var(--neutral-light);
+    }
+
+    .setup-icon {
+      width: 60px;
+      height: 60px;
+      background-color: rgba(249, 115, 22, 0.1);
+      color: #ea580c;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .chat-key-setup h6 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .chat-key-setup p {
+      font-size: 13px;
+      color: var(--neutral-muted);
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .key-input-container {
+      width: 100%;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .key-input-container label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--neutral-dark);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .api-key-field {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      outline: none;
+      font-size: 13px;
+      background-color: #fff;
+      text-align: center;
+      font-family: monospace;
+    }
+
+    .api-key-field:focus {
+      border-color: #f97316;
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
+    }
+
+    .btn-activate-ai {
+      width: 100%;
+      background-color: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn-activate-ai:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-ai-server:hover {
+      border-color: #f97316 !important;
+      color: #ea580c !important;
+      background-color: rgba(249, 115, 22, 0.03) !important;
+    }
+
+    .btn-ai-server.active-btn {
+      border-color: #f97316 !important;
+      background-color: rgba(249, 115, 22, 0.08) !important;
+      color: #ea580c !important;
+      font-weight: 700 !important;
+      box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.1) !important;
+    }
+
+    .key-guide-link {
+      font-size: 12px;
+      color: #c2410c;
+      text-decoration: underline;
+      margin-top: 12px;
+      font-weight: 500;
+    }
+
+    /* KHU VỰC CHAT HOẠT ĐỘNG */
+    .chat-playground {
+      display: flex;
+      flex-direction: column;
+      height: calc(100% - 70px);
+      background-color: #fff;
+    }
+
+    .chat-messages {
+      flex-grow: 1;
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .chat-bubble {
+      max-width: 80%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      position: relative;
+      word-break: break-word;
+    }
+
+    .bubble-bot {
+      background-color: var(--neutral-light);
+      color: var(--neutral-dark);
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .bubble-user {
+      background-color: var(--primary);
+      color: #fff;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+
+    /* HỘP GỢI Ý CÂU HỎI THÔNG MINH */
+    .chat-suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 0;
+      background-color: transparent;
+    }
+
+    .suggestion-pill {
+      white-space: nowrap;
+      background-color: #fff;
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 30px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .suggestion-pill:hover {
+      border-color: #f97316;
+      background-color: rgba(249, 115, 22, 0.05);
+    }
+
+    /* HỘP NHẬP TIN NHẮN CHAT */
+    .chat-input-bar {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #fff;
+    }
+
+    .chat-input-field {
+      flex-grow: 1;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      outline: none;
+      font-size: 13.5px;
+      transition: all 0.2s;
+    }
+
+    .chat-input-field:focus {
+      border-color: #f97316;
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
+    }
+
+    .btn-send-message {
+      width: 38px;
+      height: 38px;
+      background-color: var(--primary);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-send-message:hover {
+      background-color: var(--primary-hover);
+      transform: scale(1.05);
+    }
+
+    /* TYPING EFFECT LOADING */
+    .typing-indicator {
+      display: flex;
+      gap: 4px;
+      padding: 4px 8px;
+      align-items: center;
+    }
+
+    .typing-dot {
+      width: 6px;
+      height: 6px;
+      background-color: var(--neutral-muted);
+      border-radius: 50%;
+      animation: typingBounce 1.4s infinite ease-in-out both;
+    }
+
+    .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+    .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+    @keyframes pulseAnimation {
+      0% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1.4);
+        opacity: 0;
+      }
+    }
+
+    @keyframes typingBounce {
+      0%, 80%, 100% { transform: scale(0); }
+      40% { transform: scale(1); }
+    }
+
+    @media (max-width: 480px) {
+      .ai-chat-window {
+        width: calc(100vw - 32px);
+        height: calc(100vh - 120px);
+        bottom: 80px;
+        right: 16px;
+      }
+    }
+
+    /* Style for Recommended Properties */
+    .recommendations-card {
+      position: sticky;
+      top: 94px;
+      border: 1px solid var(--border);
+    }
+    
+    .recommend-item {
+      display: flex;
+      gap: 12px;
+      padding: 10px;
+      border-radius: var(--radius-md);
+      transition: all 0.25s ease;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      border: 1px solid transparent;
+    }
+    
+    .recommend-item:hover {
+      background-color: var(--secondary-light);
+      border-color: rgba(249, 115, 22, 0.12);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .recommend-img-wrapper {
+      width: 76px;
+      height: 76px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+    }
+    
+    .recommend-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    
+    .recommend-item:hover .recommend-img {
+      transform: scale(1.08);
+    }
+    
+    .recommend-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-grow: 1;
+      min-width: 0;
+    }
+    
+    .recommend-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 4px;
+      transition: color 0.2s ease;
+    }
+    
+    .recommend-item:hover .recommend-title {
+      color: var(--primary);
+    }
+    
+    .recommend-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: auto;
+    }
+    
+    .recommend-price {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--secondary);
+    }
+    
+    .recommend-area {
+      font-size: 11px;
+      font-weight: 500;
+      color: #64748b;
+    }
+
+    .recommend-ward {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--primary);
+      background-color: rgba(249, 115, 22, 0.08);
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      max-width: 110px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOADING OVERLAY -->
+  <div id="loadingOverlay" class="state-overlay">
+    <div class="spinner"></div>
+    <div id="loadingText" class="state-message">Đang tải thông tin bất động sản, vui lòng chờ...</div>
+  </div>
+
+  <!-- ERROR OVERLAY (HIDDEN BY DEFAULT) -->
+  <div id="errorOverlay" class="state-overlay" style="display: none;">
+    <div id="errorIcon" style="font-size: 48px; margin-bottom: 16px; color: #ef4444;">⚠️</div>
+    <div id="errorMessage" class="state-message">Không tìm thấy bất động sản được yêu cầu.</div>
+    <button class="overlay-btn" onclick="window.location.href='/'">Quay về trang chủ</button>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container header-content">
+      <a href="/" class="logo-group" style="display: inline-flex; align-items: center; text-decoration: none;">
+        <!-- T. Logo Icon -->
+        <div class="brand-logo-container" style="flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary), var(--primary-hover)); border-radius: 10px; border: 1.5px solid var(--border); box-shadow: var(--shadow-sm);">
+          <svg class="brand-logo-svg" width="24" height="24" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Geometric Slab T -->
+            <path d="M12 18C12 16.8954 12.8954 16 14 16H50C51.1046 16 52 16.8954 52 18V24C52 25.1046 51.1046 26 50 26H38V48C38 49.1046 37.1046 50 36 50H28C26.8954 50 26 49.1046 26 48V26H14C12.8954 26 12 25.1046 12 24V18Z" fill="#ffffff" />
+            <!-- Round dot -->
+            <circle cx="50" cy="45" r="5.5" fill="#ffffff" />
+          </svg>
+        </div>
+        
+        <!-- Thin vertical separator line -->
+        <div class="brand-vertical-divider" style="height: 32px; width: 1.5px; background: var(--border); flex-shrink: 0; margin: 0 10px;"></div>
+        
+        <!-- Brand wordmark area -->
+        <div class="brand-wordmark" style="display: flex; flex-direction: column; justify-content: center; text-align: left;">
+          <!-- THANH TRÀ (Premium Serif) -->
+          <div class="brand-name-title" style="font-family: var(--font-serif); font-size: 18px; font-weight: 850; color: var(--neutral-dark); letter-spacing: 0.8px; line-height: 1.05; text-transform: uppercase;">
+            Thanh Trà
+          </div>
+          <!-- B Đ S with border under -->
+          <div class="brand-name-bds" style="align-self: flex-start; width: 100%; border-bottom: 1.2px solid var(--primary); padding-bottom: 1px; margin-bottom: 2px; font-family: var(--font); font-size: 9.5px; font-weight: 800; color: var(--primary); letter-spacing: 4px; line-height: 1; text-transform: uppercase;">
+            B Đ S
+          </div>
+          <!-- Mua bán nhà phố - TP. Thủ Đức -->
+          <div class="brand-name-sub" style="font-family: var(--font); font-size: 7.5px; font-weight: 600; color: var(--neutral-muted); letter-spacing: 0.2px; text-transform: uppercase; line-height: 1;">
+            Mua bán nhà phố - TP. Thủ Đức
+          </div>
+        </div>
+      </a>
+      <div class="header-actions" style="display: flex; align-items: center; gap: 8px;">
+        <button type="button" onclick="openSubmitPropertyModal()" class="btn-nav-submit-prop header-btn-submit" title="Gửi thông tin nhà đất cần bán">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+          </svg>
+          <span class="btn-submit-text">Gửi nhà cần bán</span>
+        </button>
+        <a href="https://facebook.com/thanhtra.bds.q9" target="_blank" rel="noopener noreferrer" aria-label="Facebook Thanh Trà BĐS" title="Theo dõi Facebook Thanh Trà BĐS" class="back-home-btn header-fb-btn" style="padding: 0; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; text-decoration: none; flex-shrink: 0;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+          </svg>
+        </a>
+        <button id="themeToggleBtn" aria-label="Đổi giao diện Sáng/Tối" title="Đổi giao diện Sáng/Tối" class="back-home-btn header-theme-btn" style="padding: 0; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;">
+          <span id="themeToggleIcon" style="font-size: 15px;">🌙</span>
+        </button>
+        <a href="/" class="back-home-btn header-back-btn" style="flex-shrink: 0;">
+          <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i>
+          <span class="back-home-text">Trang chủ</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+    <div class="grid-layout">
+      
+      <!-- LEFT COLUMN -->
+      <div class="details-column">
+        
+        <!-- Gallery Card -->
+        <div class="card gallery-card">
+          <div class="main-image-container">
+            <img id="mainImg" class="main-image" src="" alt="Ảnh bất động sản">
+            <button id="prevBtn" class="gallery-nav gallery-prev" aria-label="Xem ảnh trước">
+              <i data-lucide="chevron-left"></i>
+            </button>
+            <button id="nextBtn" class="gallery-nav gallery-next" aria-label="Xem ảnh tiếp theo">
+              <i data-lucide="chevron-right"></i>
+            </button>
+            <div id="imgCounter" class="image-counter">1/1</div>
+          </div>
+          <div id="thumbnailContainer" class="thumbnail-container">
+            <!-- Thumbnails injected here -->
+          </div>
+        </div>
+
+        <!-- Main Info Card -->
+        <div class="card">
+          <div class="info-header">
+            <div id="badgeRow" class="badge-row">
+              <!-- Badges injected here -->
+            </div>
+            <div id="soldBanner" style="display: none; background-color: #fef2f2; border: 1.5px solid #fee2e2; color: #ef4444; padding: 12px 16px; border-radius: 8px; font-weight: 700; font-size: 14.5px; margin-bottom: 16px; align-items: center; gap: 8px; box-shadow: 0 1px 2px rgba(239, 68, 68, 0.05);">
+              🔴 Bất động sản này đã được giao dịch thành công
+            </div>
+            <h1 id="propTitle" class="property-title">Đang tải...</h1>
+            
+            <div class="price-area-row">
+              <div class="info-item">
+                <span class="info-label">Mức giá bán</span>
+                <span id="propPrice" class="info-value-large price-val">--</span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Diện tích đất</span>
+                <span id="propArea" class="info-value-large area-val">--</span>
+                <span id="propUnitPrice" class="unit-price">--</span>
+              </div>
+            </div>
+
+            <!-- Box so sánh giá với khu vực -->
+            <div id="priceComparisonBox" style="display: none; margin-top: 16px; margin-bottom: 16px; padding: 14px; border-radius: var(--radius-sm); border: 1.5px solid var(--border); background-color: rgba(244, 166, 35, 0.06); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);">
+              <!-- Sẽ được đổ nội dung bằng JS -->
+            </div>
+
+            <div id="propAddress" class="address-row">
+              <i data-lucide="map-pin" style="width: 18px; height: 18px;"></i>
+              <span>--</span>
+            </div>
+
+            <div class="info-action-row" style="display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap;">
+              <button id="modalShareBtn" class="cta-button" style="background-color: #f1f5f9; color: var(--neutral-dark); border: 1.5px solid var(--border); box-shadow: none; font-size: 14.5px; padding: 10px 16px; border-radius: var(--radius-sm); flex: 1; min-width: 150px;">
+                <span>📘</span> Chia sẻ liên kết
+              </button>
+              <button id="modalDownloadImageBtn" class="cta-button" style="background-color: var(--primary); color: white; border: none; font-size: 14.5px; padding: 10px 16px; border-radius: var(--radius-sm); flex: 1; min-width: 150px;">
+                <span>📸</span> Chụp ảnh tin đăng
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Specs Card -->
+        <div class="card">
+          <div class="desc-title">Thông số chi tiết</div>
+          <div class="specs-grid">
+            
+            <!-- Bedrooms -->
+            <div id="specBedrooms" class="spec-box">
+              <div class="spec-icon-wrapper">
+                <i data-lucide="bed" style="width: 20px; height: 20px;"></i>
+              </div>
+              <div class="spec-info">
+                <span class="spec-label">Phòng ngủ</span>
+                <span class="spec-value">--</span>
+              </div>
+            </div>
+
+            <!-- Bathrooms -->
+            <div id="specBathrooms" class="spec-box">
+              <div class="spec-icon-wrapper">
+                <i data-lucide="bath" style="width: 20px; height: 20px;"></i>
+              </div>
+              <div class="spec-info">
+                <span class="spec-label">Nhà vệ sinh</span>
+                <span class="spec-value">--</span>
+              </div>
+            </div>
+
+            <!-- Floors -->
+            <div id="specFloors" class="spec-box">
+              <div class="spec-icon-wrapper">
+                <i data-lucide="layers" style="width: 20px; height: 20px;"></i>
+              </div>
+              <div class="spec-info">
+                <span class="spec-label">Số tầng</span>
+                <span class="spec-value">--</span>
+              </div>
+            </div>
+
+            <!-- Direction -->
+            <div id="specDirection" class="spec-box">
+              <div class="spec-icon-wrapper">
+                <i data-lucide="compass" style="width: 20px; height: 20px;"></i>
+              </div>
+              <div class="spec-info">
+                <span class="spec-label">Hướng nhà</span>
+                <span class="spec-value">--</span>
+              </div>
+            </div>
+
+            <!-- Legal -->
+            <div id="specLegal" class="spec-box spec-box-full">
+              <div class="spec-icon-wrapper">
+                <i data-lucide="file-text" style="width: 20px; height: 20px;"></i>
+              </div>
+              <div class="spec-info">
+                <span class="spec-label">Pháp lý giao dịch</span>
+                <span class="spec-value">--</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Description Card -->
+        <div class="card">
+          <div class="desc-title">Mô tả chi tiết sản phẩm</div>
+          <p id="propDesc" class="desc-text">
+            --
+          </p>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN (SIDEBAR) -->
+      <div class="sidebar-column">
+        
+        <!-- Recommended Properties Card -->
+        <div class="card recommendations-card" id="recommendationsCard" style="position: sticky; top: 94px;">
+          <h3 style="font-family: var(--font-serif); font-size: 19px; font-weight: 800; color: #0f172a; margin-bottom: 18px; border-bottom: 2px solid var(--primary); padding-bottom: 8px; display: flex; align-items: center; gap: 8px;">
+            <i data-lucide="sparkles" style="width: 20px; height: 20px; color: var(--primary);"></i>
+            Sản phẩm đề xuất
+          </h3>
+          <div id="recommendationsList" style="display: flex; flex-direction: column; gap: 16px;">
+            <div style="color: #64748b; font-size: 13px; text-align: center; padding: 20px 0;">Đang tải danh sách đề xuất...</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- THÔNG BÁO THÀNH CÔNG (TOAST) -->
+  <div id="toastNotification" class="toast-notification">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toastMessage">Yêu cầu liên hệ được gửi thành công!</span>
+  </div>
+
+  <!-- CHATBOX AI CONSULTANT (BẤT ĐỘNG SẢN) -->
+  <!-- Nút kích hoạt nổi bật -->
+  <button class="ai-chat-trigger" id="aiChatTrigger" aria-label="Hỏi Trợ lý AI">
+    <div class="pulse-ring"></div>
+    <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 21l5.428-3.159c.531.14 1.09.213 1.662.213 5.022 0 9.09-3.729 9.09-8.324S21.1 1.406 16.07 1.406c-5.022 0-9.09 3.73-9.09 8.325 0 2.228.949 4.25 2.477 5.753z" />
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 9h.01M16 9h.01m-8.01 4h12c-.5 1-2.5 2-6 2s-5.5-1-6-2z" />
+    </svg>
+  </button>
+
+  <!-- Khung cửa sổ chat tư vấn -->
+  <div class="ai-chat-window" id="aiChatWindow">
+    <div class="chat-header">
+      <div class="chat-header-profile">
+        <div class="chat-avatar">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+          </svg>
+        </div>
+        <div class="chat-header-title">
+          <h3>AI Thanh Trà BĐS</h3>
+          <div class="chat-header-status">
+            <span class="chat-status-dot"></span>
+            Đang trực tuyến
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-actions">
+        <!-- Reset Key -->
+        <button id="btnAiConfigure" title="Thay đổi API Key" aria-label="Cấu hình API Key">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </button>
+        <!-- Nút đóng -->
+        <button id="btnAiClose" aria-label="Ẩn chat">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- TRẠNG THÁI CHƯA LƯU API KEY (YÊU CẦU ĐĂNG NHẬP KEY) -->
+    <div class="chat-key-setup" id="chatAiKeySetup" style="display: none;">
+      <div class="setup-icon" style="margin-bottom: 8px;">
+        <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+      </div>
+      <h4 style="font-weight: 700; font-size: 16px; margin-bottom: 4px; color: var(--primary);">Chọn Máy Chủ AI Hoạt Động</h4>
+      <p style="font-size: 12px; color: var(--neutral-muted); margin-bottom: 16px; line-height: 1.4; padding: 0 12px;">Các Máy chủ AI_1 đến AI_5 đại diện cho các kênh kết nối dịch vụ Gemini an toàn cao cấp của riêng bạn. Hãy chọn kênh phù hợp hoặc tắt chế độ để tự động xoay chuyển.</p>
+      
+      <!-- Hidden input for backwards compatibility -->
+      <input type="hidden" id="gm_ak_fld" value="">
+
+      <div style="display: flex; flex-direction: column; gap: 8px; width: 100%; margin-bottom: 20px;" id="aiServerButtonsContainer">
+        <button type="button" class="btn-ai-server active-btn" data-server-mode="auto" style="display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 10px 12px; font-weight: 600; font-size: 13px; border-radius: 8px; border: 1.5px solid var(--primary); background: rgba(249, 115, 22, 0.08); color: var(--primary); cursor: pointer; transition: all 0.2s;">
+          <span>⚡ Tự động xoay chuyển (Khuyên dùng)</span>
+        </button>
+        
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; width: 100%;">
+          <button type="button" class="btn-ai-server" data-server-mode="AI_1" style="display: flex; align-items: center; justify-content: center; gap: 6px; padding: 9px; font-weight: 500; font-size: 12px; border-radius: 6px; border: 1px solid var(--border); background: var(--neutral-light); color: var(--neutral-muted); cursor: pointer; transition: all 0.2s;">
+            🤖 Server AI_1
+          </button>
+          <button type="button" class="btn-ai-server" data-server-mode="AI_2" style="display: flex; align-items: center; justify-content: center; gap: 6px; padding: 9px; font-weight: 500; font-size: 12px; border-radius: 6px; border: 1px solid var(--border); background: var(--neutral-light); color: var(--neutral-muted); cursor: pointer; transition: all 0.2s;">
+            🤖 Server AI_2
+          </button>
+          <button type="button" class="btn-ai-server" data-server-mode="AI_3" style="display: flex; align-items: center; justify-content: center; gap: 6px; padding: 9px; font-weight: 500; font-size: 12px; border-radius: 6px; border: 1px solid var(--border); background: var(--neutral-light); color: var(--neutral-muted); cursor: pointer; transition: all 0.2s;">
+            🤖 Server AI_3
+          </button>
+          <button type="button" class="btn-ai-server" data-server-mode="AI_4" style="display: flex; align-items: center; justify-content: center; gap: 6px; padding: 9px; font-weight: 500; font-size: 12px; border-radius: 6px; border: 1px solid var(--border); background: var(--neutral-light); color: var(--neutral-muted); cursor: pointer; transition: all 0.2s;">
+            🤖 Server AI_4
+          </button>
+        </div>
+        
+        <button type="button" class="btn-ai-server" data-server-mode="AI_5" style="display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; padding: 9px; font-weight: 500; font-size: 12px; border-radius: 6px; border: 1px solid var(--border); background: var(--neutral-light); color: var(--neutral-muted); cursor: pointer; transition: all 0.2s;">
+          🤖 Server AI_5
+        </button>
+      </div>
+
+      <button type="button" class="btn-activate-ai" id="btnActivateAi">Xác nhận Thiết lập AI</button>
+    </div>
+
+    <!-- TRẠNG THÁI KHU VỰC CHAT HOẠT ĐỘNG THỰC TẾ -->
+    <div class="chat-playground" id="chatAiPlayground">
+      <!-- HƯỚNG DẪN KHẮC PHỤC SỰ CỐ TINH TẾ -->
+      <div id="chatTroubleshootAlert" style="background-color: rgba(245, 158, 11, 0.05); border-bottom: 1px solid rgba(245, 158, 11, 0.12); padding: 6px 12px; font-size: 11px; color: #b45309; text-align: center; display: flex; align-items: center; justify-content: space-between; gap: 8px; line-height: 1.4; font-weight: 500; font-family: var(--font);">
+        <div style="display: flex; align-items: center; gap: 6px; text-align: left;">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" style="flex-shrink: 0; color: #ea580c;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+          <span>Bấm <strong>F5</strong> hoặc <strong>làm mới trang</strong> nếu không nhắn tin được.</span>
+        </div>
+        <button onclick="document.getElementById('chatTroubleshootAlert').style.display='none'" style="cursor: pointer; padding: 2px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; transition: all 0.2s; border: none; background: transparent;" onmouseover="this.style.backgroundColor='rgba(245, 158, 11, 0.15)'" onmouseout="this.style.backgroundColor='transparent'" title="Đóng">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color: #ea580c;">
+            <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="chat-messages" id="chatAiMessages">
+        <div class="chat-bubble bubble-bot">
+          Xin chào! Tôi là Trợ lý ảo của Thanh Trà BĐS. Tôi chuyên cung cấp thông tin nhà phố chính xác và hỗ trợ pháp lý nhanh chóng tại khu vực TP. Thủ Đức. Tôi có thể giải đáp gì cho quý anh chị hôm nay?
+        </div>
+
+        <!-- Các gợi ý tương tác nhanh -->
+        <div class="chat-suggestions" id="chatSuggestions">
+          <button class="suggestion-pill" data-question="Tìm nhà đất từ 1 đến 3 tỷ">Nhà đất 1 - 3 tỷ</button>
+          <button class="suggestion-pill" data-question="Tìm nhà đất từ 3 đến 6 tỷ">Nhà đất 3 - 6 tỷ</button>
+          <button class="suggestion-pill" data-question="Tìm nhà đất trên 6 tỷ">Nhà đất trên 6 tỷ</button>
+          <button class="suggestion-pill" data-question="Làm sao để gặp trực tiếp Thanh Trà BĐS?">Liên hệ Thanh Trà</button>
+        </div>
+      </div>
+
+      <div class="chat-input-bar">
+        <input type="text" id="chatInputField" class="chat-input-field" placeholder="Nhập câu hỏi tư vấn của bạn...">
+        <button class="btn-send-message" id="btnSendMessage" aria-label="Gửi tin">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE FIXED CTA BAR -->
+  <div class="mobile-cta-bar">
+    <button class="cta-button" onclick="window.location.href='tel:0854100036'">
+      <i data-lucide="phone" style="width: 16px; height: 16px;"></i>
+      Gọi ngay
+    </button>
+    <a id="zaloLinkMobile" href="https://zalo.me/0854100036" target="_blank" rel="noopener noreferrer" class="zalo-button">
+      <i data-lucide="message-square" style="width: 16px; height: 16px;"></i>
+      Nhắn Zalo
+    </a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-content">
+      <a href="/" class="logo-group" style="display: inline-flex; align-items: center; gap: 14px; text-decoration: none;">
+        <!-- T. Logo Icon -->
+        <div class="brand-logo-container" style="flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; background: #0c1524; border-radius: 10px; border: 1.5px solid rgba(255, 255, 255, 0.08); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);">
+          <svg width="26" height="26" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Geometric Slab T -->
+            <path d="M12 18C12 16.8954 12.8954 16 14 16H50C51.1046 16 52 16.8954 52 18V24C52 25.1046 51.1046 26 50 26H38V48C38 49.1046 37.1046 50 36 50H28C26.8954 50 26 49.1046 26 48V26H14C12.8954 26 12 25.1046 12 24V18Z" fill="#f97316" />
+            <!-- Round dot -->
+            <circle cx="50" cy="45" r="5.5" fill="#f97316" />
+          </svg>
+        </div>
+        
+        <!-- Thin vertical separator line -->
+        <div class="brand-vertical-divider" style="height: 38px; width: 1.5px; background: rgba(249, 115, 22, 0.4); flex-shrink: 0;"></div>
+        
+        <!-- Brand wordmark area -->
+        <div class="brand-wordmark" style="display: flex; flex-direction: column; justify-content: center; text-align: left;">
+          <!-- THANH TRÀ (Premium Serif) -->
+          <div style="font-family: var(--font-serif); font-size: 19px; font-weight: 850; color: #ffffff; letter-spacing: 0.8px; line-height: 1.05; text-transform: uppercase;">
+            Thanh Trà
+          </div>
+          <!-- B Đ S with border under -->
+          <div style="align-self: flex-start; width: 100%; border-bottom: 1.2px solid rgba(249, 115, 22, 0.35); padding-bottom: 1px; margin-bottom: 2px; font-family: var(--font); font-size: 10px; font-weight: 800; color: #f97316; letter-spacing: 5px; line-height: 1; text-transform: uppercase;">
+            B Đ S
+          </div>
+          <!-- Mua bán nhà phố - TP. Thủ Đức -->
+          <div style="font-family: var(--font); font-size: 7.5px; font-weight: 600; color: #94a3b8; letter-spacing: 0.2px; text-transform: uppercase; line-height: 1;">
+            Mua bán nhà phố - TP. Thủ Đức
+          </div>
+        </div>
+      </a>
+      <div class="footer-links">
+        <a href="/">Trang chủ</a>
+        <a href="tel:0854100036">Hotline: 0854.100.036</a>
+        <a href="https://zalo.me/0854100036" target="_blank" rel="noopener noreferrer">Zalo tư vấn</a>
+      </div>
+      <p class="copyright">© 2026 Bản quyền thuộc về Thanh Trà BĐS Nhà Phố. Bảo lưu mọi quyền.</p>
+    </div>
+  </footer>
+
+  <!-- CONTROLLERS SCRIPT -->
+  <script>
+    // Global data references
+    let images = [];
+    let currentImgIndex = 0;
+    let currentProperty = null;
+    let propertyData = [];
+
+    function getEffectiveTime(p) {
+      if (!p) return 0;
+      const d = p.published_at || p.publishedAt || p.created_at || p.createdAt;
+      if (!d) return 0;
+      const t = new Date(d).getTime();
+      return isNaN(t) ? 0 : t;
+    }
+
+    function universalSortProperties(arr) {
+      if (!Array.isArray(arr)) return arr;
+      return arr.sort((a, b) => {
+        const timeA = getEffectiveTime(a);
+        const timeB = getEffectiveTime(b);
+        if (timeB !== timeA) return timeB - timeA;
+        return 0;
+      });
+    }
+    function getOptimizedCloudinaryUrl(url, width, height, watermark = false) {
+      if (!url) return "";
+      if (url.includes("res.cloudinary.com") && url.includes("/image/upload/")) {
+        const params = ["f_auto", "q_auto"];
+        if (width) params.push(`w_${width}`);
+        if (height) {
+          params.push(`h_${height}`);
+          params.push("c_fill");
+        } else if (width) {
+          params.push("c_limit");
+        }
+
+        let transformStr = params.join(",");
+        if (watermark) {
+          transformStr += "/l_thanhtra-watermark,w_0.3,fl_relative,o_60,g_south,y_15,fl_layer_apply";
+        }
+
+        return url.replace("/image/upload/", `/image/upload/${transformStr}/`);
+      }
+      if (url.includes("images.unsplash.com")) {
+        try {
+          const urlObj = new URL(url);
+          urlObj.searchParams.set("auto", "format");
+          urlObj.searchParams.set("fm", "webp");
+          urlObj.searchParams.set("q", "75");
+          if (width) urlObj.searchParams.set("w", String(width));
+          if (height) {
+            urlObj.searchParams.set("h", String(height));
+            urlObj.searchParams.set("fit", "crop");
+          }
+          return urlObj.toString();
+        } catch(e) {
+          return url;
+        }
+      }
+      return url;
+    }
+
+    function showError(message) {
+      document.getElementById('loadingOverlay').style.display = 'none';
+      document.getElementById('errorMessage').textContent = message;
+      document.getElementById('errorOverlay').style.display = 'flex';
+    }
+
+    function parseImgList(item) {
+      if (!item) return ['https://images.unsplash.com/photo-1564013799912-8581894dff3e?auto=format&fit=crop&w=800&q=80'];
+      let list = [];
+      const rawList = item.img_list || item.imgList;
+      if (Array.isArray(rawList)) {
+        list = [...rawList];
+      } else if (typeof rawList === 'string' && rawList.trim() !== '') {
+        try {
+          const parsed = JSON.parse(rawList);
+          if (Array.isArray(parsed)) {
+            list = parsed;
+          } else {
+            list = [rawList];
+          }
+        } catch (e) {
+          list = [rawList];
+        }
+      }
+      
+      // Flatten & clean entries in case of stringified array inside
+      const flatList = [];
+      for (const it of list) {
+        if (!it) continue;
+        if (typeof it === 'string') {
+          const s = it.trim();
+          if (s.startsWith('[') && s.endsWith(']')) {
+            try {
+              const sub = JSON.parse(s);
+              if (Array.isArray(sub)) {
+                for (const subItem of sub) {
+                  if (subItem && typeof subItem === 'string' && subItem.trim() !== '') {
+                    flatList.push(subItem.trim());
+                  }
+                }
+                continue;
+              }
+            } catch (e) {}
+          }
+          if (s !== '') flatList.push(s);
+        }
+      }
+      list = flatList;
+
+      // Handle item.img: if item.img is a JSON array string, parse it too
+      let mainImg = item.img;
+      if (typeof mainImg === 'string' && mainImg.trim().startsWith('[') && mainImg.trim().endsWith(']')) {
+        try {
+          const parsed = JSON.parse(mainImg);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            mainImg = parsed[0];
+            for (const sub of parsed) {
+              if (sub && typeof sub === 'string' && sub.trim() !== '' && !list.includes(sub.trim())) {
+                list.push(sub.trim());
+              }
+            }
+          }
+        } catch (e) {}
+      }
+
+      // Ensure mainImg is valid URL and at front of list
+      if (mainImg && typeof mainImg === 'string' && !mainImg.trim().startsWith('[')) {
+        mainImg = mainImg.trim();
+        list = [mainImg, ...list.filter(src => src !== mainImg)];
+      }
+
+      list = list.filter(src => src && typeof src === 'string' && src.trim() !== '' && !src.trim().startsWith('[') && !src.trim().startsWith('{'));
+      
+      if (list.length === 0) {
+        list.push('https://images.unsplash.com/photo-1564013799912-8581894dff3e?auto=format&fit=crop&w=800&q=80');
+      }
+      
+      return [...new Set(list)];
+    }
+
+    function formatFloors(floors) {
+      if (floors === undefined || floors === null) return "Đất trống";
+      const fNum = Number(floors);
+      if (isNaN(fNum)) return "Đất trống";
+      if (fNum === 0) return "Đất trống";
+      if (fNum === 1) return "1 tầng (trệt)";
+      return `${fNum} tầng`;
+    }
+
+    function updateGallery() {
+      const mainImg = document.getElementById('mainImg');
+      const imgCounter = document.getElementById('imgCounter');
+      
+      mainImg.style.opacity = 0.3;
+      setTimeout(() => {
+        mainImg.src = getOptimizedCloudinaryUrl(images[currentImgIndex], 900, 675, false);
+        mainImg.style.opacity = 1;
+      }, 150);
+      
+      imgCounter.textContent = `${currentImgIndex + 1}/${images.length}`;
+      
+      // Update active state on thumbnails
+      const thumbs = document.querySelectorAll('.thumbnail');
+      thumbs.forEach((thumb, idx) => {
+        if (idx === currentImgIndex) {
+          thumb.classList.add('active');
+          thumb.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        } else {
+          thumb.classList.remove('active');
+        }
+      });
+    }
+
+    function renderProperty(item) {
+      // 1. Set titles, meta tags & canonicals
+      const titleStr = `${item.title} | Thanh Trà BĐS`;
+      document.title = titleStr;
+      
+      // Set canonical and OG url
+      const cleanUrl = window.location.origin + window.location.pathname;
+      document.getElementById('canonical-link').href = cleanUrl;
+      document.getElementById('og-url').setAttribute('content', cleanUrl);
+      
+      // Set description
+      const descSnippet = item.desc ? item.desc.substring(0, 150).replace(/\r?\n|\r/g, " ") + "..." : "Chi tiết bất động sản tại Thanh Trà BĐS.";
+      document.querySelector('meta[name="description"]').setAttribute('content', descSnippet);
+      document.getElementById('og-description').setAttribute('content', descSnippet);
+      
+      // Set OG title
+      document.getElementById('og-title').setAttribute('content', titleStr);
+      
+      // Set OG image
+      if (item.img) {
+        document.getElementById('og-image').setAttribute('content', item.img);
+      }
+
+      // 2. Setup images list
+      images = parseImgList(item);
+      currentImgIndex = 0;
+      
+      const imgCounter = document.getElementById('imgCounter');
+      if (imgCounter) {
+        imgCounter.textContent = `1/${images.length}`;
+        imgCounter.style.display = images.length > 0 ? 'block' : 'none';
+      }
+
+      // Render main image (optimized dimensions for mobile/desktop view)
+      const mainImg = document.getElementById('mainImg');
+      if (images.length > 0) {
+        mainImg.src = getOptimizedCloudinaryUrl(images[0], 900, 675, false);
+      }
+      mainImg.onerror = function() {
+        this.onerror = null;
+        this.src = 'https://images.unsplash.com/photo-1564013799912-8581894dff3e?auto=format&fit=crop&w=800&q=80';
+      };
+      
+      // Render thumbnails (optimized lightweight 120x90)
+      const thumbContainer = document.getElementById('thumbnailContainer');
+      thumbContainer.innerHTML = '';
+      if (images.length > 1) {
+        images.forEach((src, idx) => {
+          const img = document.createElement('img');
+          img.src = getOptimizedCloudinaryUrl(src, 120, 90);
+          img.className = `thumbnail ${idx === 0 ? 'active' : ''}`;
+          img.alt = `Ảnh bất động sản ${idx + 1}`;
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          img.onerror = function() {
+            this.onerror = null;
+            this.src = 'https://images.unsplash.com/photo-1564013799912-8581894dff3e?auto=format&fit=crop&w=800&q=80';
+          };
+          img.onclick = () => {
+            currentImgIndex = idx;
+            updateGallery();
+          };
+          thumbContainer.appendChild(img);
+        });
+        document.getElementById('prevBtn').style.display = 'flex';
+        document.getElementById('nextBtn').style.display = 'flex';
+      } else {
+        document.getElementById('prevBtn').style.display = 'none';
+        document.getElementById('nextBtn').style.display = 'none';
+        thumbContainer.style.display = 'none';
+      }
+
+      // 3. Info rendering
+      document.getElementById('propTitle').textContent = item.title;
+      if (item.is_featured) {
+        let bClass = '';
+        let bText = '⭐ NỔI BẬT';
+        if (item.featured_label === 'gap_ban') {
+          bClass = ' gap-ban';
+          bText = '🔥 GẤP BÁN';
+        } else if (item.featured_label === 'gia_tot') {
+          bClass = ' gia-tot';
+          bText = '💰 GIÁ TỐT';
+        }
+        const badgeSpan = document.createElement('span');
+        badgeSpan.className = 'badge-noibat' + bClass;
+        badgeSpan.style.cssText = 'position:static;display:inline-block;vertical-align:middle;margin-left:8px;font-size:13px;padding:3px 10px;';
+        badgeSpan.textContent = bText;
+        document.getElementById('propTitle').appendChild(badgeSpan);
+      }
+
+      const showGiamGia = (item.is_price_reduced === true || item.is_price_reduced === 'true') && 
+        item.price_updated_at &&
+        (Date.now() - new Date(item.price_updated_at).getTime()) < 2 * 24 * 60 * 60 * 1000;
+
+      const hasOldPrice = item.old_price !== undefined && item.old_price !== null ? parseFloat(item.old_price) : null;
+      if (showGiamGia && hasOldPrice) {
+        document.getElementById('propPrice').innerHTML = `
+          <span style="text-decoration: line-through; color: #999; font-size: 0.75em; margin-right: 8px;">${hasOldPrice} Tỷ</span>
+          <span style="color: #f97316; font-weight: bold;">${item.price_text || (item.price + " Tỷ")}</span>
+          <span style="background-color: #ef4444; color: #ffffff; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 9999px; margin-left: 8px; text-transform: uppercase; display: inline-block; line-height: 1.1; vertical-align: middle;">NEW</span>
+        `;
+      } else {
+        document.getElementById('propPrice').textContent = item.price_text || (item.price + " Tỷ");
+      }
+
+      document.getElementById('propArea').textContent = `${item.area} m²`;
+      
+      // Calculate unit price if area and price are valid
+      if (item.price && item.area) {
+        const trPerM2 = Math.round((item.price * 1000) / item.area);
+        document.getElementById('propUnitPrice').textContent = `~ ${trPerM2} triệu/m²`;
+        document.getElementById('propUnitPrice').style.display = 'block';
+      } else {
+        document.getElementById('propUnitPrice').style.display = 'none';
+      }
+
+      // Address representation
+      let fullAddress = '';
+      if (item.street && item.street.trim() !== '') {
+        fullAddress += item.street + ', ';
+      }
+      if (item.ward && item.ward.trim() !== '') {
+        fullAddress += 'Phường ' + item.ward + ', ';
+      }
+      fullAddress += 'TP. Thủ Đức, TP.HCM';
+      document.getElementById('propAddress').querySelector('span').textContent = fullAddress;
+
+      // 4. Badges mapping
+      const badgeRow = document.getElementById('badgeRow');
+      badgeRow.innerHTML = '';
+
+      const threeDaysMs = 3 * 24 * 60 * 60 * 1000;
+      const tUp = item.updated_at ? new Date(item.updated_at).getTime() : 0;
+      const tCr = item.created_at ? new Date(item.created_at).getTime() : 0;
+      const effectiveTime = Math.max(isNaN(tUp) ? 0 : tUp, isNaN(tCr) ? 0 : tCr);
+      const isNew = effectiveTime > 0 && (Date.now() - effectiveTime) <= threeDaysMs;
+      if (isNew) {
+        const newBadge = document.createElement('span');
+        newBadge.className = 'badge';
+        newBadge.style.backgroundColor = '#ef4444';
+        newBadge.style.color = '#ffffff';
+        newBadge.style.fontWeight = '700';
+        newBadge.textContent = '🔥 MỚI ĐĂNG';
+        badgeRow.appendChild(newBadge);
+      }
+
+      if (showGiamGia) {
+        const discountBadge = document.createElement('span');
+        discountBadge.className = 'badge';
+        discountBadge.style.backgroundColor = '#ea580c';
+        discountBadge.style.color = '#ffffff';
+        discountBadge.style.fontWeight = '700';
+        discountBadge.textContent = '📉 GIẢM GIÁ';
+        badgeRow.appendChild(discountBadge);
+      }
+
+      let giamXAmount = 0;
+      if (item.gia_cu !== undefined && item.gia_cu !== null && item.price !== undefined && item.price !== null) {
+        const oldP = parseFloat(item.gia_cu) || 0;
+        const currP = parseFloat(item.price) || 0;
+        const diff = oldP - currP;
+        if (diff > 0 && item.ngay_doi_gia) {
+          const diffTime = Date.now() - new Date(item.ngay_doi_gia).getTime();
+          const fourteenDaysMs = 14 * 24 * 60 * 60 * 1000;
+          if (diffTime >= 0 && diffTime <= fourteenDaysMs) {
+            giamXAmount = diff;
+          }
+        }
+      }
+      if (giamXAmount > 0) {
+        const giamXBadge = document.createElement('span');
+        giamXBadge.className = 'badge';
+        giamXBadge.style.backgroundColor = 'var(--bg-badge-reduced, #fee2e2)';
+        giamXBadge.style.color = 'var(--text-badge-reduced, #dc2626)';
+        giamXBadge.style.border = '1px solid var(--border-badge-reduced, #fca5a5)';
+        giamXBadge.style.fontWeight = '700';
+        giamXBadge.textContent = `📉 Giảm ${giamXAmount.toFixed(1).replace(/\.0$/, '')} tỷ`;
+        badgeRow.appendChild(giamXBadge);
+      }
+
+      if (item.badge && item.badge.trim() !== '') {
+        const mainBadge = document.createElement('span');
+        mainBadge.className = 'badge badge-primary';
+        mainBadge.textContent = item.badge;
+        badgeRow.appendChild(mainBadge);
+      }
+      const isHot = item.badge && (item.badge.toLowerCase().includes('hot') || item.badge.toLowerCase().includes('nổi bật') || item.badge.toLowerCase().includes('giảm giá'));
+      if (isHot) {
+        const hotBadge = document.createElement('span');
+        hotBadge.className = 'badge badge-secondary';
+        hotBadge.textContent = 'SIÊU HOT 🌟';
+        badgeRow.appendChild(hotBadge);
+      } else {
+        const defaultSecBadge = document.createElement('span');
+        defaultSecBadge.className = 'badge badge-secondary';
+        defaultSecBadge.textContent = 'NHÀ PHỐ CHÍNH CHỦ';
+        badgeRow.appendChild(defaultSecBadge);
+      }
+
+      // Thêm badge đếm số lượt xem thực tế
+      const viewsBadge = document.createElement('span');
+      viewsBadge.className = 'badge';
+      viewsBadge.style.backgroundColor = '#f1f5f9';
+      viewsBadge.style.color = '#475569';
+      viewsBadge.style.borderColor = '#cbd5e1';
+      viewsBadge.style.borderWidth = '1px';
+      viewsBadge.innerHTML = `👁️ ${item.views || 0} lượt xem`;
+      badgeRow.appendChild(viewsBadge);
+
+      // 5. Specs panel mapping
+      // Bedrooms
+      const bedEl = document.getElementById('specBedrooms');
+      if (item.bedrooms !== undefined && item.bedrooms !== null) {
+        bedEl.querySelector('.spec-value').textContent = `${item.bedrooms} phòng`;
+        bedEl.style.display = 'flex';
+      } else {
+        bedEl.style.display = 'none';
+      }
+
+      // Bathrooms
+      const bathEl = document.getElementById('specBathrooms');
+      if (item.bathrooms !== undefined && item.bathrooms !== null) {
+        bathEl.querySelector('.spec-value').textContent = `${item.bathrooms} phòng`;
+        bathEl.style.display = 'flex';
+      } else {
+        bathEl.style.display = 'none';
+      }
+
+      // Floors
+      const floorsEl = document.getElementById('specFloors');
+      if (item.floors !== undefined && item.floors !== null) {
+        floorsEl.querySelector('.spec-value').textContent = formatFloors(item.floors);
+        floorsEl.style.display = 'flex';
+      } else {
+        floorsEl.style.display = 'none';
+      }
+
+      // Direction
+      const dirEl = document.getElementById('specDirection');
+      if (item.direction && item.direction.trim() !== 'Không xác định' && item.direction.trim() !== '') {
+        dirEl.querySelector('.spec-value').textContent = item.direction;
+        dirEl.style.display = 'flex';
+      } else {
+        dirEl.style.display = 'none';
+      }
+
+      // Legal
+      const legalEl = document.getElementById('specLegal');
+      if (item.legal && item.legal.trim() !== '') {
+        legalEl.querySelector('.spec-value').textContent = item.legal;
+        legalEl.style.display = 'flex';
+      } else {
+        legalEl.querySelector('.spec-value').textContent = 'Sổ hồng riêng hoàn công đầy đủ';
+        legalEl.style.display = 'flex';
+      }
+
+      // 6. Description
+      document.getElementById('propDesc').textContent = item.desc;
+
+      // 7. Contacts links customizing
+      const messageText = `Xin chào Thanh Trà BĐS, tôi muốn nhận thông tin chi tiết căn: "${item.title}" có mã số căn #${item.id}`;
+      const zaloUrl = `https://zalo.me/0854100036?text=${encodeURIComponent(messageText)}`;
+      const zaloEl = document.getElementById('zaloLink');
+      if (zaloEl) zaloEl.href = zaloUrl;
+      const zaloMobileEl = document.getElementById('zaloLinkMobile');
+      if (zaloMobileEl) zaloMobileEl.href = zaloUrl;
+
+      // Handle is_sold / isSold state
+      const isSold = item.is_sold === true || item.is_sold === 'true' || item.isSold === true;
+      const soldBanner = document.getElementById('soldBanner');
+      const mobileCtaBar = document.querySelector('.mobile-cta-bar');
+      
+      if (isSold) {
+        if (soldBanner) {
+          soldBanner.style.display = 'flex'; // Show sold banner
+        }
+        if (mobileCtaBar) {
+          mobileCtaBar.style.display = 'none'; // Hide mobile contact buttons
+        }
+      } else {
+        if (soldBanner) {
+          soldBanner.style.display = 'none'; // Hide sold banner
+        }
+        if (mobileCtaBar) {
+          mobileCtaBar.style.display = 'flex'; // Show mobile contact buttons
+        }
+      }
+
+      currentProperty = item;
+
+      // Hide loading screen
+      document.getElementById('loadingOverlay').style.display = 'none';
+      
+      // Trigger Lucide icons replacing
+      lucide.createIcons();
+    }
+
+    function renderPriceComparison(currentProperty, allProperties) {
+      const box = document.getElementById('priceComparisonBox');
+      if (!box) return;
+
+      try {
+        const curPrice = parseFloat(currentProperty.price);
+        const curArea = parseFloat(currentProperty.area);
+        const curWard = currentProperty.ward ? currentProperty.ward.trim() : '';
+
+        if (isNaN(curPrice) || curPrice <= 0 || isNaN(curArea) || curArea <= 0 || !curWard) {
+          box.style.display = 'none';
+          return;
+        }
+
+        const curPricePerM2 = (curPrice * 1000) / curArea;
+
+        // Lọc tất cả listing cùng phuongxa với listing hiện tại
+        const sameWardProperties = allProperties.filter(p => {
+          if (!p) return false;
+          const pPrice = parseFloat(p.price);
+          const pArea = parseFloat(p.area);
+          const pWard = p.ward ? p.ward.trim() : '';
+
+          // Loại bỏ listing có price = 0 hoặc area = 0
+          if (isNaN(pPrice) || pPrice <= 0 || isNaN(pArea) || pArea <= 0) return false;
+
+          return pWard.toLowerCase() === curWard.toLowerCase();
+        });
+
+        // Đảm bảo tin hiện tại cũng nằm trong danh sách tính toán (nếu chưa có)
+        const curIdStr = String(currentProperty.id).trim();
+        const exists = sameWardProperties.some(p => String(p.id).trim() === curIdStr);
+        if (!exists) {
+          sameWardProperties.push(currentProperty);
+        }
+
+        // Nếu phường có ít hơn 2 mẫu thì ẩn box, không hiển thị
+        if (sameWardProperties.length < 2) {
+          box.style.display = 'none';
+          return;
+        }
+
+        // Tính trung bình cộng của price_per_m2 trong ward
+        let sum = 0;
+        sameWardProperties.forEach(p => {
+          const pPrice = parseFloat(p.price);
+          const pArea = parseFloat(p.area);
+          const pPricePerM2 = (pPrice * 1000) / pArea;
+          sum += pPricePerM2;
+        });
+
+        const avgPrice = sum / sameWardProperties.length;
+
+        // So sánh listing hiện tại với TB khu vực → hiển thị % chênh lệch
+        const ratio = (curPricePerM2 - avgPrice) / avgPrice;
+        const percentDiff = Math.abs(ratio) * 100;
+        
+        let comparisonText = '';
+        let textColor = '';
+
+        if (ratio > 0.05) {
+          // Cao hơn TB (>5%): chữ đỏ #ef4444
+          comparisonText = `cao hơn <span style="font-weight: 800; color: #ef4444;">${percentDiff.toFixed(1)}%</span>`;
+          textColor = '#ef4444';
+        } else if (ratio < -0.05) {
+          // Thấp hơn TB (<-5%): chữ xanh #22c55e
+          comparisonText = `thấp hơn <span style="font-weight: 800; color: #22c55e;">${percentDiff.toFixed(1)}%</span>`;
+          textColor = '#22c55e';
+        } else {
+          // Ngang bằng (±5%): chữ vàng #f97316
+          comparisonText = `ngang <span style="font-weight: 800; color: #f97316;">${percentDiff.toFixed(1)}%</span>`;
+          textColor = '#f97316';
+        }
+
+        box.style.display = 'block';
+        box.innerHTML = `
+          <div style="font-weight: 800; font-size: 14.5px; color: var(--accent); margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
+            📊 So sánh với khu vực
+          </div>
+          <div style="font-size: 13.5px; line-height: 1.5; color: var(--text-dark);">
+            <div style="margin-bottom: 4px;">📊 Giá TB khu vực <strong>Phường ${curWard}</strong>: <span style="font-weight: 700; color: var(--accent);">${avgPrice.toFixed(1)} tr/m²</span></div>
+            <div>👉 Tin này đang <span style="font-weight: 800; color: ${textColor};">${comparisonText}</span> so với TB</div>
+          </div>
+        `;
+      } catch (err) {
+        console.error("Lỗi tính so sánh giá:", err);
+        box.style.display = 'none';
+      }
+    }
+
+    // Hàm tải động thư viện html2canvas khi người dùng click yêu cầu xuất ảnh
+    function loadHtml2Canvas() {
+      return new Promise((resolve, reject) => {
+        if (window.html2canvas) {
+          resolve(window.html2canvas);
+          return;
+        }
+        const script = document.createElement('script');
+        script.src = "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
+        script.onload = () => resolve(window.html2canvas);
+        script.onerror = () => reject(new Error("Không thể nạp thư viện html2canvas"));
+        document.head.appendChild(script);
+      });
+    }
+
+    // Initialize fetching on window load
+    async function init() {
+      // URL dạng /chitiet/1782643549-nha-vo-van-hat-...
+      const pathParts = window.location.pathname.split('/');
+      const slugPart = pathParts[pathParts.length - 1]; // lấy phần cuối
+      let id = slugPart ? slugPart.split('-')[0] : ''; // lấy số đầu tiên trước dấu "-"
+
+      // Fallback cho dạng ?id=123 (như khi Vercel redirect từ /?id=123 hoặc URL cũ)
+      if (!id || isNaN(id)) {
+        const urlParams = new URLSearchParams(window.location.search);
+        id = urlParams.get('id');
+      }
+
+      if (!id || isNaN(id)) {
+        window.location.href = '/';
+        return;
+      }
+
+      const APP_CACHE_VERSION = 'v4.0_new_cloud';
+      try {
+        if (localStorage.getItem('app_cache_version') !== APP_CACHE_VERSION) {
+          ['property_data', 'supabase_url', 'supabase_anon_key', 'supabase_project_sig', 'local_property_views', 'local_price_reductions', 'system_activity_logs', 'local_shares', 'contact_leads'].forEach((k) => localStorage.removeItem(k));
+          localStorage.setItem('app_cache_version', APP_CACHE_VERSION);
+        }
+      } catch (e) {}
+
+      let supabaseUrl = '';
+      let apiKey = '';
+      try {
+        const cfgRes = await fetch('/api/supabase-config', { cache: 'no-store' });
+        if (cfgRes.ok) {
+          const cfg = await cfgRes.json();
+          supabaseUrl = (cfg.supabaseUrl || '').trim();
+          apiKey = (cfg.supabaseAnonKey || '').trim();
+        }
+      } catch (cfgErr) {
+        console.warn('Không thể tải cấu hình Supabase từ server:', cfgErr);
+      }
+
+      if (!supabaseUrl || !apiKey) {
+        try {
+          supabaseUrl = (localStorage.getItem('supabase_url') || '').trim();
+          apiKey = (localStorage.getItem('supabase_anon_key') || '').trim();
+        } catch (e) {}
+      }
+
+      if (!supabaseUrl || !apiKey) {
+        showError('Hệ thống chưa cấu hình kết nối Supabase mới. Vui lòng thiết lập SUPABASE_URL và SUPABASE_ANON_KEY.');
+        return;
+      }
+
+      try {
+        const prevSig = localStorage.getItem('supabase_project_sig') || '';
+        if (prevSig && prevSig !== supabaseUrl) {
+          localStorage.removeItem('local_property_views');
+          localStorage.removeItem('property_data');
+        }
+        localStorage.setItem('supabase_project_sig', supabaseUrl);
+      } catch (e) {}
+
+      const selectCols = 'id,title,price,price_text,ward,direction,floors,badge,address,img,img_list,desc,area,house_number,street,width,bedrooms,bathrooms,legal,views,created_at,updated_at,is_price_reduced,old_price,price_updated_at,loai_vi_tri,is_sold,publish_status,gia_cu,ngay_doi_gia';
+      const endpoint = `${supabaseUrl}/rest/v1/properties_hometea?id=eq.${id}&select=${selectCols}`;
+
+      try {
+        const response = await fetch(endpoint, {
+          method: 'GET',
+          headers: {
+            'apikey': apiKey,
+            'Authorization': `Bearer ${apiKey}`
+          }
+        });
+
+        if (!response.ok) {
+          throw new Error('Lỗi máy chủ kết nối.');
+        }
+
+        const data = await response.json();
+        if (!data || data.length === 0) {
+          showError('Không tìm thấy bất động sản được yêu cầu hoặc tin đăng đã bị tạm gỡ.');
+          return;
+        }
+
+        const property = data[0];
+
+        // Kiểm tra trạng thái bản nháp: Nếu là bản nháp mà chưa đăng nhập admin, hiển thị 404 và gắn noindex
+        const isDraft = property.publish_status === 'draft';
+        const isAdmin = sessionStorage.getItem('admin_logged_in') === 'true' || 
+                        localStorage.getItem('admin_logged_in') === 'true' || 
+                        document.cookie.includes('admin_logged_in=true');
+
+        if (isDraft && !isAdmin) {
+          let metaRobots = document.querySelector('meta[name="robots"]');
+          if (!metaRobots) {
+            metaRobots = document.createElement('meta');
+            metaRobots.setAttribute('name', 'robots');
+            document.head.appendChild(metaRobots);
+          }
+          metaRobots.setAttribute('content', 'noindex, nofollow');
+          document.title = '404 - Không tìm thấy bài đăng | Thanh Trà BĐS';
+          showError('404 - Không tìm thấy bất động sản được yêu cầu hoặc tin đăng đang ở trạng thái bản nháp.');
+          return;
+        }
+        
+        // Tăng lượt xem thực tế của tin đăng và lưu trữ
+        let currentViews = (property.views !== undefined && property.views !== null) ? parseInt(property.views) : 0;
+        
+        // Dùng sessionStorage để tránh tăng liên tục khi người dùng F5 tải lại trang liên tục trong cùng phiên
+        const sessionKey = `viewed_prop_${property.id}`;
+        if (!sessionStorage.getItem(sessionKey)) {
+          currentViews += 1;
+          property.views = currentViews;
+          sessionStorage.setItem(sessionKey, 'true');
+          
+          // Lưu trữ cục bộ dự phòng
+          try {
+            const localViews = JSON.parse(localStorage.getItem('local_property_views') || '{}');
+            localViews[property.id] = currentViews;
+            localStorage.setItem('local_property_views', JSON.stringify(localViews));
+          } catch (e) {
+            console.warn("Lỗi lưu trữ local_property_views:", e);
+          }
+          
+          // Đồng bộ số lượt xem mới lên Supabase Cloud
+          fetch(`${supabaseUrl}/rest/v1/properties_hometea?id=eq.${property.id}`, {
+            method: 'PATCH',
+            headers: {
+              'apikey': apiKey,
+              'Authorization': `Bearer ${apiKey}`,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ views: currentViews })
+          }).then(res => {
+            if (!res.ok) console.warn("Lỗi đồng bộ lượt xem lên Supabase:", res.status);
+          }).catch(err => {
+            console.error("Lỗi đồng bộ lượt xem lên Supabase:", err);
+          });
+        }
+
+        renderProperty(property);
+
+        // Background fetch other properties for AI chatbot recommendation (Chỉ lấy tin đang bán và đã công khai)
+        const allEndpoint = `${supabaseUrl}/rest/v1/properties_hometea?is_sold=eq.false&publish_status=eq.published&select=id,title,price,price_text,ward,area,img,img_list,created_at,updated_at&limit=20`;
+        fetch(allEndpoint, {
+          method: 'GET',
+          headers: {
+            'apikey': apiKey,
+            'Authorization': `Bearer ${apiKey}`
+          }
+        })
+        .then(res => res.json())
+        .then(allData => {
+          if (Array.isArray(allData)) {
+            propertyData = allData;
+            renderRecommendations(data[0], propertyData);
+            renderPriceComparison(data[0], propertyData);
+          }
+        })
+        .catch(err => console.warn('Could not load all properties for Chatbot:', err));
+      } catch (error) {
+        console.error('Lỗi fetch:', error);
+        showError('Đã xảy ra lỗi trong quá trình tải thông tin bất động sản. Vui lòng kết nối mạng ổn định và thử lại.');
+      }
+    }
+
+    function createSlug(title) {
+      const map = {
+        'à|á|ạ|ả|ã|â|ầ|ấ|ậ|ẩ|ẫ|ă|ằ|ắ|ặ|ẳ|ẵ': 'a',
+        'è|é|ẹ|ẻ|ẽ|ê|ề|ế|ệ|ể|ễ': 'e',
+        'ì|í|ị|ỉ|ĩ': 'i',
+        'ò|ó|ọ|ỏ|õ|ô|ồ|ố|ộ|ổ|ỗ|ơ|ờ|ớ|ợ|ở|ỡ': 'o',
+        'ù|ú|ụ|ủ|ũ|ư|ừ|ứ|ự|ử|ữ': 'u',
+        'ỳ|ý|ỵ|ỷ|ỹ': 'y',
+        'đ': 'd',
+        'À|Á|Ạ|Ả|Ã|Â|Ầ|Ấ|Ậ|Ẩ|Ẫ|Ă|Ằ|Ắ|Ặ|Ẳ|Ẵ': 'a',
+        'È|É|Ẹ|Ẻ|Ẽ|Ê|Ề|Ế|Ệ|Ể|Ễ': 'e',
+        'Ì|Í|Ị|Ỉ|Ĩ': 'i',
+        'Ò|Ó|Ọ|Ỏ|Õ|Ô|Ồ|Ố|Ộ|Ổ|Ỗ|Ơ|Ờ|Ớ|Ợ|Ở|Ỡ': 'o',
+        'Ù|Ú|Ụ|Ủ|Ũ|Ư|Ừ|Ứ|Ự|Ử|Ữ': 'u',
+        'Ý|Ý|Ỵ|Ỷ|Ỹ': 'y',
+        'Đ': 'd'
+      };
+      let str = title || '';
+      if (typeof str !== 'string') {
+        str = String(str);
+      }
+      for (const [pattern, replacement] of Object.entries(map)) {
+        str = str.replace(new RegExp(pattern, 'g'), replacement);
+      }
+      return str
+        .replace(/[^\w\s-]/g, '')   // bỏ ký tự đặc biệt và emoji
+        .replace(/[\s_]+/g, '-')    // khoảng trắng → gạch ngang
+        .replace(/-+/g, '-')        // nhiều gạch liên tiếp → 1 gạch
+        .replace(/^-+|-+$/g, '')    // bỏ gạch đầu/cuối
+        .toLowerCase();
+    }
+
+    function normalizeWard(ward) {
+      if (!ward) return '';
+      return String(ward)
+        .trim()
+        .toLowerCase()
+        .replace(/^phường\s+/g, '') // loại bỏ "phường "
+        .replace(/^p\.\s*/g, '');   // loại bỏ "p."
+    }
+
+    function renderRecommendations(current, allList) {
+      const listContainer = document.getElementById('recommendationsList');
+      if (!listContainer || !current || !Array.isArray(allList) || allList.length === 0) return;
+
+      // Lọc bỏ chính sản phẩm hiện tại
+      const otherProperties = allList.filter(item => String(item.id) !== String(current.id));
+      if (otherProperties.length === 0) {
+        listContainer.innerHTML = '<div style="color: #64748b; font-size: 13px; text-align: center; padding: 20px 0;">Không có sản phẩm đề xuất khác.</div>';
+        return;
+      }
+
+      const currentWardNorm = normalizeWard(current.ward);
+
+      // Phân nhóm sản phẩm cùng phường và khác phường
+      let sameWardProps = [];
+      let otherWardProps = [];
+
+      otherProperties.forEach(item => {
+        if (normalizeWard(item.ward) === currentWardNorm && currentWardNorm !== '') {
+          sameWardProps.push(item);
+        } else {
+          otherWardProps.push(item);
+        }
+      });
+
+      // Hàm trộn ngẫu nhiên (shuffle)
+      const shuffle = (array) => {
+        for (let i = array.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+      };
+      
+      universalSortProperties(sameWardProps);
+      universalSortProperties(otherWardProps);
+
+      // Kết hợp: Ưu tiên cùng phường, nếu thiếu điền từ phường khác cho đủ 4
+      let recommended = [...sameWardProps];
+      if (recommended.length < 4) {
+        const needed = 4 - recommended.length;
+        recommended = recommended.concat(otherWardProps.slice(0, needed));
+      } else {
+        recommended = recommended.slice(0, 4);
+      }
+      universalSortProperties(recommended);
+
+      // Render ra HTML giao diện
+      listContainer.innerHTML = '';
+      
+      recommended.forEach(item => {
+        const slug = createSlug(item.title);
+        const url = `/chitiet/${item.id}-${slug}`;
+        const priceStr = item.priceText || `${item.price} Tỷ`;
+        const areaStr = `${item.area} m²`;
+        const wardStr = item.ward ? `P. ${item.ward}` : 'Thủ Đức';
+        
+        const a = document.createElement('a');
+        a.href = url;
+        a.className = 'recommend-item';
+        a.innerHTML = `
+          <div class="recommend-img-wrapper" style="aspect-ratio: 4/3; overflow: hidden; background: #0f172a;">
+            <img class="recommend-img" width="300" height="225" src="${getOptimizedCloudinaryUrl(item.img, 300, 225) || 'https://images.unsplash.com/photo-1564013799912-8581894dff3e?auto=format&fit=crop&w=400&q=80'}" alt="${item.title || 'Sản phẩm đề xuất'}" loading="lazy" decoding="async" referrerPolicy="no-referrer">
+          </div>
+          <div class="recommend-info">
+            <div class="recommend-title" title="${item.title || ''}">${item.title || ''}</div>
+            <div class="recommend-meta">
+              <span class="recommend-price">${priceStr}</span>
+              <span class="recommend-area">${areaStr}</span>
+              <span class="recommend-ward" title="${wardStr}">${wardStr}</span>
+            </div>
+          </div>
+        `;
+        listContainer.appendChild(a);
+      });
+    }
+
+    /* --- TOAST NOTIFICATION UTILITIES --- */
+    function showToast(message, isSuccess = true) {
+      const toast = document.getElementById('toastNotification');
+      const msgSpan = document.getElementById('toastMessage');
+      if (!toast || !msgSpan) return;
+
+      msgSpan.textContent = message;
+      toast.style.backgroundColor = isSuccess ? "#065f46" : "#991b1b";
+      toast.style.borderLeftColor = isSuccess ? "#34d399" : "#f87171";
+      toast.classList.add('show');
+
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3500);
+    }
+
+    /* --- ADDRESS FORMATTING UTILITY --- */
+    function getPublicDisplayAddress(p) {
+      if (!p) return "";
+      let streetVal = p.street ? p.street.trim() : "";
+      let wardVal = p.ward ? p.ward.trim() : "";
+      if (streetVal !== "" || wardVal !== "") {
+        let parts = [];
+        if (streetVal !== "") {
+          parts.push(streetVal);
+        }
+        if (wardVal !== "") {
+          let w = wardVal;
+          if (!w.toLowerCase().startsWith("phường")) {
+            w = "Phường " + w;
+          }
+          parts.push(w);
+        }
+        parts.push("TP. Thủ Đức, TP.HCM");
+        return parts.join(", ");
+      }
+      let addr = p.address || "";
+      let hn = (p.houseNumber || p.house_number || "").trim();
+      if (hn !== "") {
+        let regex = new RegExp("^" + hn.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&') + "\\s*,?\\s*", "i");
+        addr = addr.replace(regex, "");
+      }
+      return addr || "TP. Thủ Đức, TP.HCM";
+    }
+
+    /* --- SHARE LINK UTILITIES --- */
+    function fallbackCopyText(text) {
+      const textArea = document.createElement("textarea");
+      textArea.value = text;
+      textArea.style.position = "fixed";
+      textArea.style.top = "0";
+      textArea.style.left = "0";
+      textArea.style.width = "2em";
+      textArea.style.height = "2em";
+      textArea.style.padding = "0";
+      textArea.style.border = "none";
+      textArea.style.outline = "none";
+      textArea.style.boxShadow = "none";
+      textArea.style.background = "transparent";
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      try {
+        const successful = document.execCommand('copy');
+        if (successful) {
+          showToast("Đã sao chép liên kết chia sẻ của căn nhà này!", true);
+        } else {
+          showToast("Không thể tự động sao chép. Anh/Chị copy link trên trình duyệt nhé!", false);
+        }
+      } catch (err) {
+        showToast("Lỗi sao chép liên kết.", false);
+      }
+      document.body.removeChild(textArea);
+    }
+
+    function copyShareLink(id) {
+      const shareUrl = window.location.origin + window.location.pathname;
+      if (!navigator.clipboard) {
+        fallbackCopyText(shareUrl);
+        return;
+      }
+      navigator.clipboard.writeText(shareUrl).then(() => {
+        showToast("Đã sao chép liên kết chia sẻ của căn nhà này!", true);
+      }).catch(err => {
+        fallbackCopyText(shareUrl);
+      });
+    }
+
+    // Attach click events to share and image download buttons
+    const modalShareBtn = document.getElementById('modalShareBtn');
+    if (modalShareBtn) {
+      modalShareBtn.onclick = () => {
+        if (currentProperty) {
+          copyShareLink(currentProperty.id);
+        }
+      };
+    }
+
+    const modalDownloadImageBtn = document.getElementById('modalDownloadImageBtn');
+    if (modalDownloadImageBtn) {
+      modalDownloadImageBtn.onclick = () => {
+        if (!currentProperty) return;
+        
+        const activeImgSrc = images[currentImgIndex] || currentProperty.img;
+        showToast('Đang tải hình ảnh chuẩn bị chụp...', true);
+        
+        let imgList = images && images.length > 0 ? images : [currentProperty.img];
+        imgList = imgList.filter(src => src && typeof src === 'string' && src.trim() !== '');
+        
+        const absoluteImgList = imgList.map(src => {
+          try {
+            return new URL(src, window.location.href).href;
+          } catch (e) {
+            return src;
+          }
+        });
+        
+        const uniqueImgList = [...new Set(absoluteImgList)];
+        
+        let image1 = activeImgSrc;
+        try {
+          image1 = new URL(activeImgSrc, window.location.href).href;
+        } catch (e) {}
+        
+        let image2 = null;
+        if (uniqueImgList.length > 1) {
+          const otherImgs = uniqueImgList.filter(src => src !== image1);
+          if (otherImgs.length > 0) {
+            image2 = otherImgs[0];
+          }
+        }
+        
+        const img1 = new Image();
+        img1.crossOrigin = 'anonymous';
+        img1.src = image1;
+        
+        let img2 = null;
+        if (image2) {
+          img2 = new Image();
+          img2.crossOrigin = 'anonymous';
+          img2.src = image2;
+        }
+        
+        let loadedCount = 0;
+        const targetCount = image2 ? 2 : 1;
+
+        const showFormatSelector = () => {
+          const dialogOverlay = document.createElement('div');
+          dialogOverlay.style.position = 'fixed';
+          dialogOverlay.style.top = '0';
+          dialogOverlay.style.left = '0';
+          dialogOverlay.style.width = '100vw';
+          dialogOverlay.style.height = '100vh';
+          dialogOverlay.style.backgroundColor = 'rgba(2, 6, 23, 0.85)';
+          dialogOverlay.style.backdropFilter = 'blur(8px)';
+          dialogOverlay.style.display = 'flex';
+          dialogOverlay.style.alignItems = 'center';
+          dialogOverlay.style.justifyContent = 'center';
+          dialogOverlay.style.zIndex = '99999';
+          dialogOverlay.style.fontFamily = "'Be Vietnam Pro', 'Montserrat', 'Inter', system-ui, -apple-system, sans-serif";
+          dialogOverlay.style.animation = 'fadeIn 0.25s ease-out';
+
+          if (!document.getElementById('capture-modal-styles')) {
+            const styles = document.createElement('style');
+            styles.id = 'capture-modal-styles';
+            styles.innerHTML = `
+              @keyframes fadeIn {
+                from { opacity: 0; }
+                to { opacity: 1; }
+              }
+              @keyframes slideUp {
+                from { transform: translateY(30px); opacity: 0; }
+                to { transform: translateY(0); opacity: 1; }
+              }
+              .capture-option-card {
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                cursor: pointer;
+                border: 2px solid rgba(255, 255, 255, 0.08);
+              }
+              .capture-option-card:hover {
+                transform: translateY(-4px);
+                border-color: #f97316 !important;
+                background: rgba(249, 115, 22, 0.08) !important;
+                box-shadow: 0 12px 20px -8px rgba(249, 115, 22, 0.3);
+              }
+            `;
+            document.head.appendChild(styles);
+          }
+
+          dialogOverlay.innerHTML = `
+            <div style="background: #0f172a; border: 2px solid rgba(249, 115, 22, 0.3); border-radius: 20px; width: 90%; max-width: 520px; padding: 24px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); animation: slideUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); color: #f1f5f9; box-sizing: border-box;">
+              <!-- Header -->
+              <div style="text-align: center; margin-bottom: 24px;">
+                <div style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(249, 115, 22, 0.1); border-radius: 50%; color: #f97316; font-size: 24px; margin-bottom: 12px;">📸</div>
+                <h3 style="margin: 0; font-size: 18px; font-weight: 800; color: #ffffff; text-transform: uppercase; letter-spacing: 0.5px;">Chụp ảnh tin đăng siêu nét</h3>
+                <p style="margin: 6px 0 0; font-size: 13px; color: #94a3b8; font-weight: 500;">Tùy chỉnh kích thước và độ phân giải tối ưu hóa cho từng nền tảng</p>
+              </div>
+
+              <!-- Options -->
+              <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px;">
+                <!-- Option 1: Facebook Feed (4:5) -->
+                <div id="captureOptFB" class="capture-option-card" style="background: rgba(30, 41, 59, 0.5); padding: 16px; border-radius: 12px; display: flex; align-items: flex-start; gap: 14px; position: relative;">
+                  <span style="font-size: 24px; margin-top: 2px; flex-shrink: 0;">📘</span>
+                  <div style="flex: 1;">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                      <span style="font-size: 15px; font-weight: 700; color: #ffffff;">Đăng bài Facebook (Tỷ lệ đứng 4:5)</span>
+                      <span style="background: linear-gradient(135deg, #10b981, #059669); color: white; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; text-transform: uppercase;">Tối ưu FB</span>
+                    </div>
+                    <p style="margin: 4px 0 0; font-size: 12px; color: #94a3b8; line-height: 1.4;">Hiển thị nguyên vẹn, chiếm diện tích lớn nhất trên Bảng tin Facebook di động mà không bị cắt xén.</p>
+                    <div style="margin-top: 8px; font-size: 11px; color: #fbbf24; font-weight: 600; display: flex; align-items: center; gap: 4px;">
+                      🔍 Độ phân giải: 1680 x 2100 px (Nét gấp 3.5 lần)
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Option 2: Stories / Zalo (9:16) -->
+                <div id="captureOptStory" class="capture-option-card" style="background: rgba(30, 41, 59, 0.5); padding: 16px; border-radius: 12px; display: flex; align-items: flex-start; gap: 14px; position: relative;">
+                  <span style="font-size: 24px; margin-top: 2px; flex-shrink: 0;">📱</span>
+                  <div style="flex: 1;">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                      <span style="font-size: 15px; font-weight: 700; color: #ffffff;">Đăng Story / Gửi Zalo (Tỷ lệ 9:16)</span>
+                    </div>
+                    <p style="margin: 4px 0 0; font-size: 12px; color: #94a3b8; line-height: 1.4;">Phù hợp chia sẻ lên Facebook/Instagram Stories, tin nhắn Zalo, Viber hoặc Reels dọc.</p>
+                    <div style="margin-top: 8px; font-size: 11px; color: #fbbf24; font-weight: 600; display: flex; align-items: center; gap: 4px;">
+                      🔍 Độ phân giải: 1680 x 2986 px (Nét gấp 3.5 lần)
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Actions -->
+              <div style="display: flex; gap: 10px;">
+                <button id="captureCancelBtn" style="flex: 1; padding: 12px; background: transparent; border: 1.5px solid rgba(255, 255, 255, 0.1); border-radius: 8px; color: #cbd5e1; font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.05)'" onmouseout="this.style.background='transparent'">Hủy</button>
+              </div>
+            </div>
+          `;
+
+          document.body.appendChild(dialogOverlay);
+
+          // Click Handlers
+          document.getElementById('captureOptFB').onclick = () => {
+            document.body.removeChild(dialogOverlay);
+            showToast('Đang tạo ảnh bài đăng Facebook độ phân giải cao...', true);
+            proceedWithCapture(true);
+          };
+
+          document.getElementById('captureOptStory').onclick = () => {
+            document.body.removeChild(dialogOverlay);
+            showToast('Đang tạo ảnh đứng Story / Zalo độ phân giải cao...', true);
+            proceedWithCapture(false);
+          };
+
+          document.getElementById('captureCancelBtn').onclick = () => {
+            document.body.removeChild(dialogOverlay);
+          };
+        };
+        
+        const proceedWithCapture = (isFacebookRatio) => {
+          const flyer = document.createElement('div');
+          flyer.id = 'dynamicShareCard';
+          flyer.style.position = 'fixed';
+          flyer.style.left = '-9999px';
+          flyer.style.top = '-9999px';
+          
+          if (isFacebookRatio) {
+            flyer.style.width = '480px';
+            flyer.style.height = '600px'; // Tỷ lệ 4:5
+            flyer.style.padding = '14px 18px';
+            flyer.style.gap = '6px';
+          } else {
+            flyer.style.width = '480px';
+            flyer.style.height = '853.33px'; // Tỷ lệ 9:16
+            flyer.style.padding = '22px';
+            flyer.style.gap = '10px';
+          }
+          flyer.style.boxSizing = 'border-box';
+          flyer.style.background = 'linear-gradient(180deg, #020712 0%, #061124 50%, #020817 100%)'; 
+          flyer.style.color = '#f1f5f9';
+          flyer.style.fontFamily = "'Be Vietnam Pro', 'Montserrat', 'Inter', system-ui, -apple-system, sans-serif";
+          flyer.style.borderRadius = '16px';
+          flyer.style.boxShadow = '0 25px 50px -12px rgba(0, 0, 0, 0.5)';
+          flyer.style.display = 'flex';
+          flyer.style.flexDirection = 'column';
+          flyer.style.justifyContent = 'space-between';
+          flyer.style.border = '2.5px solid rgba(249, 115, 22, 0.4)';
+          flyer.style.zIndex = '-999';
+          
+          const header = document.createElement('div');
+          header.style.display = 'flex';
+          header.style.justifyContent = 'space-between';
+          header.style.alignItems = 'center';
+          header.style.borderBottom = '1.5px solid rgba(249, 115, 22, 0.2)';
+          header.style.paddingBottom = isFacebookRatio ? '6px' : '10px';
+          header.style.width = '100%';
+          
+          const brandInfo = document.createElement('div');
+          brandInfo.innerHTML = `
+            <div style="font-size: 18px; font-weight: 800; color: #fff; letter-spacing: 0.5px; display: flex; align-items: center; gap: 6px;">
+              <span style="background: #f97316; color: white; padding: 2px 8px; border-radius: 6px; font-weight: 900; font-size: 16px;">T</span>
+              <span>THANH TRÀ BĐS</span>
+            </div>
+            <div style="font-size: 9px; font-weight: 700; color: #f97316; text-transform: uppercase; margin-top: 1px; letter-spacing: 1px;">MUA BÁN NHÀ PHỐ UY TÍN</div>
+          `;
+          
+          const phoneInfo = document.createElement('div');
+          phoneInfo.style.textAlign = 'right';
+          phoneInfo.innerHTML = `
+            <div style="font-size: 13px; font-weight: 800; color: #f97316; display: flex; align-items: center; gap: 4px; justify-content: flex-end;">
+              📞 0854.100.036
+            </div>
+            <div style="font-size: 8px; color: #94a3b8; font-weight: 600; margin-top: 1px; letter-spacing: 0.3px;">TƯ VẤN PHÁP LÝ LIÊN TỤC 24/7</div>
+          `;
+          
+          header.appendChild(brandInfo);
+          header.appendChild(phoneInfo);
+          flyer.appendChild(header);
+          
+          const heroRow = document.createElement('div');
+          heroRow.style.display = 'flex';
+          heroRow.style.justifyContent = 'space-between';
+          heroRow.style.alignItems = 'flex-start';
+          heroRow.style.width = '100%';
+          heroRow.style.gap = isFacebookRatio ? '6px' : '10px';
+          
+          let titleMain = currentProperty.title;
+          let titleSub = "";
+          const sepMatch = currentProperty.title.match(/[-|]/);
+          if (sepMatch) {
+            const splitIndex = currentProperty.title.indexOf(sepMatch[0]);
+            titleMain = currentProperty.title.substring(0, splitIndex).trim();
+            titleSub = currentProperty.title.substring(splitIndex + 1).trim();
+          } else {
+            const words = currentProperty.title.split(' ');
+            if (words.length > 3) {
+              titleMain = words.slice(0, 3).join(' ');
+              titleSub = words.slice(3).join(' ');
+            }
+          }
+          
+          const leftTitleBlock = document.createElement('div');
+          leftTitleBlock.style.flex = '1';
+          leftTitleBlock.style.display = 'flex';
+          leftTitleBlock.style.flexDirection = 'column';
+          leftTitleBlock.style.gap = '2px';
+          
+          const mainTitleEl = document.createElement('h3');
+          mainTitleEl.textContent = '🔥 ' + titleMain;
+          mainTitleEl.style.fontSize = isFacebookRatio ? '14px' : '18px';
+          mainTitleEl.style.fontWeight = '800';
+          mainTitleEl.style.fontStyle = 'italic';
+          mainTitleEl.style.lineHeight = '1.25';
+          mainTitleEl.style.color = '#ffffff';
+          mainTitleEl.style.margin = '0';
+          mainTitleEl.style.textTransform = 'uppercase';
+          leftTitleBlock.appendChild(mainTitleEl);
+          
+          if (titleSub) {
+            const subTitleEl = document.createElement('h4');
+            subTitleEl.textContent = titleSub;
+            subTitleEl.style.fontSize = isFacebookRatio ? '12px' : '16px';
+            subTitleEl.style.fontWeight = '800';
+            subTitleEl.style.fontStyle = 'italic';
+            subTitleEl.style.lineHeight = '1.25';
+            subTitleEl.style.color = '#fbbf24';
+            subTitleEl.style.margin = '0';
+            subTitleEl.style.textTransform = 'uppercase';
+            leftTitleBlock.appendChild(subTitleEl);
+          }
+          
+          const priceBadge = document.createElement('div');
+          priceBadge.style.background = 'linear-gradient(90deg, rgba(249,115,22,0.25) 0%, rgba(249,115,22,0.05) 100%)';
+          priceBadge.style.border = '1.5px solid rgba(249, 115, 22, 0.7)';
+          priceBadge.style.borderRadius = '8px';
+          priceBadge.style.padding = isFacebookRatio ? '2px 8px' : '3px 12px';
+          priceBadge.style.fontSize = isFacebookRatio ? '14px' : '18px';
+          priceBadge.style.fontWeight = '900';
+          priceBadge.style.color = '#fbbf24';
+          priceBadge.style.textShadow = '0 0 10px rgba(249,115,22,0.4)';
+          priceBadge.style.display = 'inline-block';
+          priceBadge.style.marginTop = '4px';
+          priceBadge.style.width = 'fit-content';
+          priceBadge.textContent = currentProperty.priceText || `${currentProperty.price} Tỷ`;
+          leftTitleBlock.appendChild(priceBadge);
+          
+          const rightStatsBlock = document.createElement('div');
+          rightStatsBlock.style.display = 'flex';
+          rightStatsBlock.style.gap = isFacebookRatio ? '6px' : '8px';
+          rightStatsBlock.style.padding = isFacebookRatio ? '6px 8px' : '8px 10px';
+          rightStatsBlock.style.background = 'rgba(15, 23, 42, 0.45)';
+          rightStatsBlock.style.border = '1px solid rgba(255, 255, 255, 0.08)';
+          rightStatsBlock.style.borderRadius = '10px';
+          rightStatsBlock.style.alignItems = 'center';
+          rightStatsBlock.style.justifyContent = 'center';
+          rightStatsBlock.style.flexShrink = '0';
+          
+          rightStatsBlock.innerHTML = `
+            <div style="padding-right: ${isFacebookRatio ? '6px' : '8px'}; border-right: 1px solid rgba(255,255,255,0.1); text-align: center;">
+              <div style="font-size: ${isFacebookRatio ? '7px' : '8px'}; color: #94a3b8; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px;">MỨC GIÁ BÁN</div>
+              <div style="font-size: ${isFacebookRatio ? '11px' : '14px'}; font-weight: 800; color: #fbbf24; margin-top: 1px;">${currentProperty.priceText || `${currentProperty.price} Tỷ`}</div>
+            </div>
+            <div style="text-align: center; padding-left: 2px;">
+              <div style="font-size: ${isFacebookRatio ? '7px' : '8px'}; color: #94a3b8; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px;">DIỆN TÍCH SỔ</div>
+              <div style="font-size: ${isFacebookRatio ? '11px' : '14px'}; font-weight: 800; color: #ffffff; margin-top: 1px;">${currentProperty.area}m²</div>
+            </div>
+          `;
+          
+          heroRow.appendChild(leftTitleBlock);
+          heroRow.appendChild(rightStatsBlock);
+          flyer.appendChild(heroRow);
+          
+          const addressEl = document.createElement('div');
+          addressEl.style.fontSize = isFacebookRatio ? '10px' : '11px';
+          addressEl.style.color = '#cbd5e1';
+          addressEl.style.fontWeight = '500';
+          addressEl.style.display = 'flex';
+          addressEl.style.alignItems = 'center';
+          addressEl.style.gap = '4px';
+          addressEl.style.width = '100%';
+          addressEl.innerHTML = `📍 ${getPublicDisplayAddress(currentProperty)}`;
+          flyer.appendChild(addressEl);
+          
+          const imgContainer = document.createElement('div');
+          imgContainer.style.width = '100%';
+          imgContainer.style.height = isFacebookRatio ? '155px' : '230px';
+          imgContainer.style.display = 'flex';
+          imgContainer.style.gap = '10px';
+          imgContainer.style.boxSizing = 'border-box';
+          
+          if (image2) {
+            const flyerImg1 = document.createElement('div');
+            flyerImg1.style.flex = '1';
+            flyerImg1.style.height = '100%';
+            flyerImg1.style.borderRadius = '14px';
+            flyerImg1.style.overflow = 'hidden';
+            flyerImg1.style.border = '1.5px solid rgba(255, 255, 255, 0.1)';
+            flyerImg1.style.boxShadow = '0 10px 15px -3px rgba(0,0,0,0.3)';
+            
+            const imgEl1 = document.createElement('img');
+            imgEl1.src = img1.src;
+            imgEl1.style.width = '100%';
+            imgEl1.style.height = '100%';
+            imgEl1.style.objectFit = 'cover';
+            flyerImg1.appendChild(imgEl1);
+            
+            const flyerImg2 = document.createElement('div');
+            flyerImg2.style.flex = '1';
+            flyerImg2.style.height = '100%';
+            flyerImg2.style.borderRadius = '14px';
+            flyerImg2.style.overflow = 'hidden';
+            flyerImg2.style.border = '1.5px solid rgba(255, 255, 255, 0.1)';
+            flyerImg2.style.boxShadow = '0 10px 15px -3px rgba(0,0,0,0.3)';
+            
+            const imgEl2 = document.createElement('img');
+            imgEl2.src = img2.src;
+            imgEl2.style.width = '100%';
+            imgEl2.style.height = '100%';
+            imgEl2.style.objectFit = 'cover';
+            flyerImg2.appendChild(imgEl2);
+            
+            imgContainer.appendChild(flyerImg1);
+            imgContainer.appendChild(flyerImg2);
+          } else {
+            const flyerImg1 = document.createElement('div');
+            flyerImg1.style.width = '100%';
+            flyerImg1.style.height = '100%';
+            flyerImg1.style.borderRadius = '14px';
+            flyerImg1.style.overflow = 'hidden';
+            flyerImg1.style.border = '1.5px solid rgba(255, 255, 255, 0.1)';
+            flyerImg1.style.boxShadow = '0 10px 15px -3px rgba(0,0,0,0.3)';
+            
+            const imgEl1 = document.createElement('img');
+            imgEl1.src = img1.src;
+            imgEl1.style.width = '100%';
+            imgEl1.style.height = '100%';
+            imgEl1.style.objectFit = 'cover';
+            flyerImg1.appendChild(imgEl1);
+            
+            imgContainer.appendChild(flyerImg1);
+          }
+          flyer.appendChild(imgContainer);
+          
+          const specsRow = document.createElement('div');
+          specsRow.style.display = 'flex';
+          specsRow.style.gap = '10px';
+          specsRow.style.width = '100%';
+          specsRow.style.boxSizing = 'border-box';
+          
+          const leftHighlightsBlock = document.createElement('div');
+          leftHighlightsBlock.style.flex = '1';
+          leftHighlightsBlock.style.background = 'rgba(15, 23, 42, 0.45)';
+          leftHighlightsBlock.style.border = '1px solid rgba(255, 255, 255, 0.08)';
+          leftHighlightsBlock.style.borderRadius = '12px';
+          leftHighlightsBlock.style.padding = isFacebookRatio ? '6px 8px' : '10px';
+          leftHighlightsBlock.style.display = 'flex';
+          leftHighlightsBlock.style.flexDirection = 'column';
+          
+          const highlightsTitle = document.createElement('div');
+          highlightsTitle.textContent = 'THÔNG TIN NỔI BẬT';
+          highlightsTitle.style.fontSize = isFacebookRatio ? '9.5px' : '11px';
+          highlightsTitle.style.fontWeight = '800';
+          highlightsTitle.style.color = '#fbbf24';
+          highlightsTitle.style.textAlign = 'center';
+          highlightsTitle.style.letterSpacing = '0.5px';
+          highlightsTitle.style.borderBottom = '1.5px solid rgba(249, 115, 22, 0.2)';
+          highlightsTitle.style.paddingBottom = '5px';
+          highlightsTitle.style.marginBottom = isFacebookRatio ? '4px' : '8px';
+          leftHighlightsBlock.appendChild(highlightsTitle);
+          
+          const bulletHTML = (icon, text) => `
+            <div style="display: flex; align-items: flex-start; gap: 6px; margin-bottom: ${isFacebookRatio ? '3px' : '6px'}; font-family: var(--font-sans);">
+              <div style="background: rgba(249, 115, 22, 0.12); border: 1px solid rgba(249, 115, 22, 0.3); border-radius: 50%; width: ${isFacebookRatio ? '16px' : '20px'}; height: ${isFacebookRatio ? '16px' : '20px'}; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: ${isFacebookRatio ? '8.5px' : '10px'};">
+                ${icon}
+              </div>
+              <div style="font-size: ${isFacebookRatio ? '8.5px' : '9.5px'}; line-height: 1.35; color: #cbd5e1; font-weight: 500;">
+                ${text}
+              </div>
+            </div>
+          `;
+          
+          const parsedFloors = formatFloors(currentProperty.floors);
+          const numBedrooms = (currentProperty.bedrooms !== undefined && currentProperty.bedrooms !== null) ? Number(currentProperty.bedrooms) : 0;
+          const numBathrooms = (currentProperty.bathrooms !== undefined && currentProperty.bathrooms !== null) ? Number(currentProperty.bathrooms) : 0;
+          const isLandProp = (parsedFloors === "Đất trống" || currentProperty.floors === 0 || currentProperty.floors === '0' || (numBedrooms === 0 && (!currentProperty.floors || currentProperty.floors === 0)));
+
+          let ketCauBullet = '';
+          if (isLandProp) {
+            ketCauBullet = bulletHTML('🏞️', `Hiện trạng: Đất trống, đất thổ cư xây dựng tự do.`);
+          } else {
+            ketCauBullet = bulletHTML('🏢', `Kết cấu gồm ${parsedFloors}, thiết kế ${numBedrooms || 3} phòng ngủ.`);
+          }
+
+          leftHighlightsBlock.innerHTML += `
+            ${bulletHTML('📍', `Vị trí tại phường ${currentProperty.ward || 'Trường Thạnh'}, TP. Thủ Đức.`)}
+            ${bulletHTML('📐', `Diện tích đất ${currentProperty.area}m².`)}
+            ${ketCauBullet}
+            ${bulletHTML('🧭', `Hướng đất/nhà: ${currentProperty.direction || 'Không xác định'}.`)}
+            ${bulletHTML('💰', `Giá bán: ${currentProperty.priceText || `${currentProperty.price} Tỷ`} đồng.`)}
+          `;
+          
+          const rightSpecsBlock = document.createElement('div');
+          rightSpecsBlock.style.flex = '1';
+          rightSpecsBlock.style.background = 'rgba(15, 23, 42, 0.45)';
+          rightSpecsBlock.style.border = '1px solid rgba(255, 255, 255, 0.08)';
+          rightSpecsBlock.style.borderRadius = '12px';
+          rightSpecsBlock.style.padding = isFacebookRatio ? '6px 8px' : '10px';
+          rightSpecsBlock.style.display = 'flex';
+          rightSpecsBlock.style.flexDirection = 'column';
+          
+          const specsTitle = document.createElement('div');
+          specsTitle.textContent = 'THÔNG TIN CHI TIẾT';
+          specsTitle.style.fontSize = isFacebookRatio ? '9.5px' : '11px';
+          specsTitle.style.fontWeight = '800';
+          specsTitle.style.color = '#fbbf24';
+          specsTitle.style.textAlign = 'center';
+          specsTitle.style.letterSpacing = '0.5px';
+          specsTitle.style.borderBottom = '1.5px solid rgba(249, 115, 22, 0.2)';
+          specsTitle.style.paddingBottom = '5px';
+          specsTitle.style.marginBottom = isFacebookRatio ? '4px' : '8px';
+          rightSpecsBlock.appendChild(specsTitle);
+          
+          const specGrid = document.createElement('div');
+          specGrid.style.display = 'grid';
+          specGrid.style.gridTemplateColumns = 'repeat(2, 1fr)';
+          specGrid.style.gap = isFacebookRatio ? '4px 6px' : '6px 8px';
+          specGrid.style.width = '100%';
+          
+          const specItemHTML = (icon, label, value, valColor = '#ffffff') => `
+            <div style="display: flex; align-items: center; gap: 4px; padding: 1px 0;">
+              <span style="font-size: ${isFacebookRatio ? '11px' : '13px'}; color: #f97316;">${icon}</span>
+              <div style="display: flex; flex-direction: column;">
+                <span style="font-size: 6.5px; text-transform: uppercase; color: #64748b; font-weight: 700; letter-spacing: 0.2px;">${label}</span>
+                <span style="font-size: ${isFacebookRatio ? '8.5px' : '9.5px'}; font-weight: 700; color: ${valColor}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: ${isFacebookRatio ? '70px' : '80px'};">${value}</span>
+              </div>
+            </div>
+          `;
+          
+          specGrid.innerHTML = `
+            ${specItemHTML('📐', 'Diện Tích', `${currentProperty.area} m²`)}
+            ${specItemHTML('📏', 'C.Ngang', (currentProperty.width && currentProperty.width > 0) ? `${currentProperty.width} m` : "4 m")}
+            ${specItemHTML('🏢', 'Kết Cấu', parsedFloors)}
+            ${specItemHTML('🧭', 'Hướng Nhà', currentProperty.direction || "Không xác định")}
+            ${specItemHTML('🛏️', 'Phòng Ngủ', `${numBedrooms} PN`)}
+            ${specItemHTML('🚽', 'Phòng WC', `${numBathrooms} WC`)}
+          `;
+          
+          const legalRow = document.createElement('div');
+          legalRow.style.borderTop = '1px solid rgba(255, 255, 255, 0.08)';
+          legalRow.style.paddingTop = isFacebookRatio ? '4px' : '6px';
+          legalRow.style.marginTop = isFacebookRatio ? '2px' : '4px';
+          legalRow.style.width = '100%';
+          legalRow.innerHTML = `
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <span style="font-size: ${isFacebookRatio ? '12px' : '14px'};">📜</span>
+              <div style="display: flex; flex-direction: column;">
+                <span style="font-size: 6.5px; text-transform: uppercase; color: #64748b; font-weight: 700; letter-spacing: 0.2px;">PHÁP LÝ BÁN ĐẰNG</span>
+                <span style="font-size: ${isFacebookRatio ? '9px' : '10px'}; font-weight: 800; color: #22c55e;">${currentProperty.legal || "Sổ hồng riêng"}</span>
+              </div>
+            </div>
+          `;
+          
+          rightSpecsBlock.appendChild(specGrid);
+          rightSpecsBlock.appendChild(legalRow);
+          
+          specsRow.appendChild(leftHighlightsBlock);
+          specsRow.appendChild(rightSpecsBlock);
+          flyer.appendChild(specsRow);
+          
+          const appFooter = document.createElement('div');
+          appFooter.style.display = 'flex';
+          appFooter.style.alignItems = 'center';
+          appFooter.style.justifyContent = 'space-between';
+          appFooter.style.background = 'rgba(15, 23, 42, 0.45)';
+          appFooter.style.padding = isFacebookRatio ? '6px 10px' : '8px 12px';
+          appFooter.style.borderRadius = '12px';
+          appFooter.style.border = '1.5px solid rgba(249, 115, 22, 0.35)';
+          appFooter.style.marginTop = 'auto';
+          appFooter.style.position = 'relative';
+          appFooter.style.width = '100%';
+          
+          const leftContact = document.createElement('div');
+          leftContact.style.display = 'flex';
+          leftContact.style.alignItems = 'center';
+          leftContact.style.gap = '8px';
+          
+          const phoneIconContainer = document.createElement('div');
+          phoneIconContainer.style.background = 'linear-gradient(135deg, #f97316, #ea580c)';
+          phoneIconContainer.style.borderRadius = '50%';
+          phoneIconContainer.style.width = isFacebookRatio ? '26px' : '32px';
+          phoneIconContainer.style.height = isFacebookRatio ? '26px' : '32px';
+          phoneIconContainer.style.display = 'flex';
+          phoneIconContainer.style.alignItems = 'center';
+          phoneIconContainer.style.justifyContent = 'center';
+          phoneIconContainer.style.flexShrink = '0';
+          phoneIconContainer.style.fontSize = isFacebookRatio ? '10px' : '12px';
+          phoneIconContainer.style.color = '#ffffff';
+          phoneIconContainer.textContent = '📞';
+          
+          const contactTexts = document.createElement('div');
+          contactTexts.style.display = 'flex';
+          contactTexts.style.flexDirection = 'column';
+          contactTexts.style.gap = '1px';
+          contactTexts.innerHTML = `
+            <div style="font-size: ${isFacebookRatio ? '10px' : '11.5px'}; font-weight: 800; color: #ffffff; font-family: var(--font-sans);">Liên hệ: Mr. Thanh Trà</div>
+            <div style="font-size: ${isFacebookRatio ? '11px' : '13px'}; font-weight: 950; color: #fbbf24; text-shadow: 0 0 6px rgba(249,115,22,0.3); font-family: var(--font-sans);">0854.100.036 <span style="font-size: ${isFacebookRatio ? '7px' : '8px'}; font-weight: 600; color: #cbd5e1; text-shadow: none;">(Zalo)</span></div>
+            <div style="font-size: ${isFacebookRatio ? '7px' : '8px'}; color: #94a3b8; font-weight: 600;">Quét QR nhận sổ hồng chính chủ!</div>
+          `;
+          
+          leftContact.appendChild(phoneIconContainer);
+          leftContact.appendChild(contactTexts);
+          appFooter.appendChild(leftContact);
+          
+          const qrPromoText = document.createElement('div');
+          qrPromoText.style.position = 'absolute';
+          qrPromoText.style.right = isFacebookRatio ? '64px' : '74px';
+          qrPromoText.style.bottom = isFacebookRatio ? '8px' : '12px';
+          qrPromoText.style.color = '#f97316';
+          qrPromoText.style.fontSize = '7.5px';
+          qrPromoText.style.fontWeight = '800';
+          qrPromoText.style.fontStyle = 'italic';
+          qrPromoText.style.transform = 'rotate(-8deg)';
+          qrPromoText.innerHTML = 'Quét mã! ➔';
+          appFooter.appendChild(qrPromoText);
+          
+          const qrFrame = document.createElement('div');
+          qrFrame.style.border = '1.5px solid #f97316';
+          qrFrame.style.borderRadius = '6px';
+          qrFrame.style.padding = '3px';
+          qrFrame.style.background = '#ffffff';
+          qrFrame.style.width = isFacebookRatio ? '44px' : '56px';
+          qrFrame.style.height = isFacebookRatio ? '44px' : '56px';
+          qrFrame.style.display = 'flex';
+          qrFrame.style.alignItems = 'center';
+          qrFrame.style.justifyContent = 'center';
+          qrFrame.style.boxShadow = '0 0 8px rgba(249, 115, 22, 0.3)';
+          qrFrame.style.flexShrink = '0';
+          
+          const qrImg = document.createElement('img');
+          qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=${encodeURIComponent('https://zalo.me/0854100036')}`;
+          qrImg.style.width = '100%';
+          qrImg.style.height = '100%';
+          qrImg.style.objectFit = 'contain';
+          
+          qrFrame.appendChild(qrImg);
+          appFooter.appendChild(qrFrame);
+          flyer.appendChild(appFooter);
+          
+          const bottomBar = document.createElement('div');
+          bottomBar.style.display = 'flex';
+          bottomBar.style.justifyContent = 'space-around';
+          bottomBar.style.alignItems = 'center';
+          bottomBar.style.width = '100%';
+          bottomBar.style.borderTop = '1px solid rgba(255,255,255,0.08)';
+          bottomBar.style.paddingTop = isFacebookRatio ? '4px' : '6px';
+          bottomBar.style.fontFamily = 'var(--font-sans)';
+          bottomBar.style.fontSize = isFacebookRatio ? '8px' : '9px';
+          bottomBar.style.color = '#cbd5e1';
+          bottomBar.style.fontWeight = '700';
+          
+          bottomBar.innerHTML = `
+            <div style="display: flex; align-items: center; gap: 3px;">🛡️ Pháp lý rõ ràng</div>
+            <div style="color: rgba(255,255,255,0.15);">|</div>
+            <div style="display: flex; align-items: center; gap: 3px;">🤝 Làm việc chính chủ</div>
+            <div style="color: rgba(255,255,255,0.15);">|</div>
+            <div style="display: flex; align-items: center; gap: 3px;">🕒 Hỗ trợ 24/7</div>
+          `;
+          flyer.appendChild(bottomBar);
+          
+          document.body.appendChild(flyer);
+          
+          // Chạy html2canvas để kết xuất ảnh siêu nét với scale 3.5
+          setTimeout(async () => {
+            try {
+              await loadHtml2Canvas();
+              html2canvas(flyer, {
+                useCORS: true,
+                allowTaint: false,
+                scale: 3.5,
+                backgroundColor: '#020712',
+                logging: false
+              }).then(canvas => {
+                const dataUrl = canvas.toDataURL('image/png');
+                const downloadLink = document.createElement('a');
+                const cleanTitle = currentProperty.title.toLowerCase().replace(/[^a-z0-9àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ\s]/g, '').replace(/\s+/g, '-');
+                const ratioSuffix = isFacebookRatio ? 'facebook-feed' : 'story-zalo';
+                downloadLink.download = `tin-dang-thanh-tra-bds-${cleanTitle || currentProperty.id}-${ratioSuffix}.png`;
+                downloadLink.href = dataUrl;
+                downloadLink.click();
+                
+                document.body.removeChild(flyer);
+                showToast('Đã chụp và lưu ảnh đăng thành công!', true);
+              }).catch(err => {
+                console.error('Lỗi khi chụp ảnh:', err);
+                if (document.body.contains(flyer)) {
+                  document.body.removeChild(flyer);
+                }
+                showToast('Không tự động tải hình được do chặn quyền bảo mật của trình duyệt', false);
+              });
+            } catch (loadErr) {
+              console.error('Lỗi tải html2canvas:', loadErr);
+              if (document.body.contains(flyer)) {
+                document.body.removeChild(flyer);
+              }
+              showToast('Không thể nạp thư viện chụp ảnh', false);
+            }
+          }, 400);
+        };
+        
+        const onImageLoaded = () => {
+          loadedCount++;
+          if (loadedCount === targetCount) {
+            showFormatSelector();
+          }
+        };
+        
+        img1.onload = onImageLoaded;
+        img1.onerror = () => {
+          img1.src = 'data:image/svg+xml;charset=UTF-8,%3Csvg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"%3E%3Crect width="100%25" height="100%25" fill="%231a2238"/%3E%3Ctext x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" font-family="system-ui" font-size="28" fill="%23f97316"%3EThanh Trà BĐS Nhà Phố Thủ Đức%3C/text%3E%3C/svg%3E';
+          onImageLoaded();
+        };
+        
+        if (img2) {
+          img2.onload = onImageLoaded;
+          img2.onerror = () => {
+            img2.src = 'data:image/svg+xml;charset=UTF-8,%3Csvg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"%3E%3Crect width="100%25" height="100%25" fill="%231a2238"/%3E%3Ctext x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" font-family="system-ui" font-size="28" fill="%23f97316"%3EThanh Trà BĐS Nhà Phố Thủ Đức%3C/text%3E%3C/svg%3E';
+            onImageLoaded();
+          };
+        }
+      };
+    }
+
+    /* --- CHATBOX AI CONSULTANT CONTROLLER (GOOGLE GEMINI API) --- */
+    const aiChatTrigger = document.getElementById('aiChatTrigger');
+    const aiChatWindow = document.getElementById('aiChatWindow');
+    const btnAiClose = document.getElementById('btnAiClose');
+    const btnAiConfigure = document.getElementById('btnAiConfigure');
+    const chatAiKeySetup = document.getElementById('chatAiKeySetup');
+    const chatAiPlayground = document.getElementById('chatAiPlayground');
+    const geminiApiKey = document.getElementById('gm_ak_fld');
+    const btnActivateAi = document.getElementById('btnActivateAi');
+    const chatAiMessages = document.getElementById('chatAiMessages');
+    const chatInputField = document.getElementById('chatInputField');
+    const btnSendMessage = document.getElementById('btnSendMessage');
+    const chatSuggestions = document.getElementById('chatSuggestions');
+
+    const DEFAULT_FALLBACK_GEMINI_KEY = "";
+    const SECURE_EMBEDDED_KEY = "A358_gJzecH-yuX91MoEGs44icbbbIQDGaU7C2EtXzqJ6NR8bA.QA";
+
+    function decodeSecureKey(str) {
+      if (!str) return "";
+      const trimmed = str.trim();
+      if (trimmed === "" || trimmed.startsWith("%")) return "";
+      try {
+        const reversed = trimmed.split("").reverse().join("");
+        if (reversed.startsWith("AIzaSy") || reversed.startsWith("AQ.")) {
+          return reversed;
+        }
+        if (/^[A-Za-z0-9+/=]+$/.test(trimmed)) {
+          const decoded = atob(trimmed);
+          if (decoded && (decoded.startsWith("AIzaSy") || decoded.startsWith("AQ."))) {
+            return decoded;
+          }
+        }
+      } catch (e) {}
+      return trimmed;
+    }
+
+    const decodedEmbeddedKey = decodeSecureKey(SECURE_EMBEDDED_KEY);
+    const buildGeminiKey = decodedEmbeddedKey || DEFAULT_FALLBACK_GEMINI_KEY;
+
+    function isValidGeminiKey(keyString) {
+      if (!keyString || typeof keyString !== 'string') return true;
+      const keys = keyString.split(/[,\s;\n]+/).map(k => k.trim()).filter(Boolean);
+      if (keys.length === 0) return true;
+      return keys.some(k => {
+        const decK = decryptKeyIfNeeded(k);
+        const blockedKey = decryptKeyIfNeeded("QXQ0VDNwcGx2NHJxMlBNdVhrU044UlRhS09XYl9pR3k4eWMyY3JMbmkzYk9JblI4YkEuUUE=");
+        if (decK === blockedKey) return false;
+        return decK.length >= 8 || decK === 'auto' || decK.startsWith('AI_');
+      });
+    }
+
+    function decryptKeyIfNeeded(key) {
+      if (!key) return "";
+      const trimmed = key.trim();
+      if (trimmed.length > 20 && !trimmed.startsWith("AIzaSy") && !trimmed.startsWith("AQ.")) {
+        try {
+          const decodedB64 = atob(trimmed);
+          return decodedB64.split("").reverse().join("");
+        } catch (e) {}
+      }
+      return trimmed;
+    }
+
+    function getGeminiKeysArray() {
+      const stored = (localStorage.getItem('gemini_api_key') || buildGeminiKey || "").trim();
+      const keyMap = {
+        "AI_1": "QTM1OF9nSnplY0gteXVYOTFNb0VHczQ0aWNiYmJJUURHYVU3QzJFdFh6cUk2TlI4YkEuUUE=",
+        "AI_2": "QXpDbEljYVZoeGMwN0NiejgzeXlsRVdpNnJVT3BXNG5sTm1VMlpnMV9WQ0k2TlI4YkEuUUE=",
+        "AI_3": "ZzBzakRMMUo1Z3hJUkZfSXczN2QwcDVkNmhLUTVBNWVsbnNPb0d3MmZJSUk2TlI4YkEuUUE=",
+        "AI_4": "d2dmWjdZeU1icWlHV21rVHJwTUZvUnpEYnBHN1drLWc4RTdJTTN2ZlRaMEw2TlI4YkEuUUE=",
+        "AI_5": "UUk0bTF2T2hKcG5iem92S0FMYVBLUlZFOVJqa0NFdjJJeEFwdVNTQzZBTks2TlI4YkEuUUE="
+      };
+
+      if (keyMap[stored]) {
+        return [decryptKeyIfNeeded(keyMap[stored])];
+      }
+
+      let keys = stored
+        .split(/[,\s;\n]+/)
+        .map(k => k.trim())
+        .filter(k => k.length >= 8 && decryptKeyIfNeeded(k) !== decryptKeyIfNeeded("QXQ0VDNwcGx2NHJxMlBNdVhrU044UlRhS09XYl9pR3k4eWMyY3JMbmkzYk9JblI4YkEuUUE="));
+      
+      if (keys.length === 0 || stored === 'auto') {
+        keys = [
+          decryptKeyIfNeeded(keyMap["AI_1"]),
+          decryptKeyIfNeeded(keyMap["AI_2"]),
+          decryptKeyIfNeeded(keyMap["AI_3"]),
+          decryptKeyIfNeeded(keyMap["AI_4"]),
+          decryptKeyIfNeeded(keyMap["AI_5"])
+        ];
+      } else {
+        keys = keys.map(k => decryptKeyIfNeeded(k));
+      }
+      return keys;
+    }
+
+    (function cleanOnLoad() {
+      const storedKey = localStorage.getItem('gemini_api_key') || "";
+      const isStoredValid = isValidGeminiKey(storedKey);
+      const isBuildValid = isValidGeminiKey(buildGeminiKey);
+      if (isBuildValid && !isStoredValid) {
+        localStorage.setItem('gemini_api_key', buildGeminiKey);
+      } else if (!isBuildValid && (storedKey === "null" || storedKey === "undefined" || (storedKey && !isStoredValid))) {
+        localStorage.removeItem('gemini_api_key');
+      }
+    })();
+
+    function getActiveLocalKey() {
+      return localStorage.getItem('gemini_api_key') || "";
+    }
+
+    let serverHasKey = isValidGeminiKey(buildGeminiKey);
+
+    async function checkServerKey() {
+      if (isValidGeminiKey(buildGeminiKey)) {
+        serverHasKey = true;
+        initChatboxState();
+        return;
+      }
+      try {
+        const res = await fetch('/api/has-key');
+        if (res.ok) {
+          const data = await res.json();
+          serverHasKey = !!data.hasKey;
+        } else {
+          serverHasKey = false;
+        }
+      } catch (e) {
+        console.warn("Could not check server API key status:", e);
+        serverHasKey = false;
+      }
+      initChatboxState();
+    }
+
+    aiChatTrigger.addEventListener('click', () => {
+      aiChatWindow.classList.toggle('open');
+      if (aiChatWindow.classList.contains('open')) {
+        checkServerKey();
+        scrollChatToBottom();
+      }
+    });
+
+    btnAiClose.addEventListener('click', () => {
+      aiChatWindow.classList.remove('open');
+    });
+
+    function initChatboxState() {
+      const activeLocalKey = getActiveLocalKey();
+      const hasKey = isValidGeminiKey(activeLocalKey) || serverHasKey;
+      if (hasKey) {
+        chatAiKeySetup.style.display = 'none';
+        chatAiPlayground.style.display = 'flex';
+      } else {
+        chatAiKeySetup.style.display = 'flex';
+        chatAiPlayground.style.display = 'none';
+      }
+    }
+
+    const aiServerButtons = document.querySelectorAll('#aiServerButtonsContainer .btn-ai-server');
+    const rawToAliasMap = {
+      "QTM1OF9nSnplY0gteXVYOTFNb0VHczQ0aWNiYmJJUURHYVU3QzJFdFh6cUk2TlI4YkEuUUE=": "AI_1",
+      "QXpDbEljYVZoeGMwN0NiejgzeXlsRVdpNnJVT3BXNG5sTm1VMlpnMV9WQ0k2TlI4YkEuUUE=": "AI_2",
+      "ZzBzakRMMUo1Z3hJUkZfSXczN2QwcDVkNmhLUTVBNWVsbnNPb0d3MmZJSUk2TlI4YkEuUUE=": "AI_3",
+      "d2dmWjdZeU1icWlHV21rVHJwTUZvUnpEYnBHN1drLWc4RTdJTTN2ZlRaMEw2TlI4YkEuUUE=": "AI_4",
+      "UUk0bTF2T2hKcG5iem92S0FMYVBLUlZFOVJqa0NFdjJJeEFwdVNTQzZBTks2TlI4YkEuUUE=": "AI_5"
+    };
+
+    Object.keys(rawToAliasMap).forEach(encKey => {
+      const decKey = decryptKeyIfNeeded(encKey);
+      if (decKey && decKey !== encKey) {
+        rawToAliasMap[decKey] = rawToAliasMap[encKey];
+      }
+    });
+
+    function getPrettyServerName(mode) {
+      if (!mode) return "Server AI Tự Động";
+      const cleanMode = String(mode).trim();
+      if (cleanMode === 'auto') return "Server AI Tự Động";
+      if (rawToAliasMap[cleanMode]) {
+        return "Server " + rawToAliasMap[cleanMode];
+      }
+      if (cleanMode.startsWith("AI_")) {
+        return "Server " + cleanMode;
+      }
+      if (cleanMode.length > 8) {
+        return "Server AI Cá Nhân";
+      }
+      return "Server " + cleanMode;
+    }
+
+    let selectedServerMode = (localStorage.getItem('gemini_api_key') || 'auto').trim();
+    if (rawToAliasMap[selectedServerMode]) {
+      selectedServerMode = rawToAliasMap[selectedServerMode];
+    }
+
+    function updateActiveServerButtonUI() {
+      aiServerButtons.forEach(btn => {
+        if (btn.getAttribute('data-server-mode') === selectedServerMode) {
+          btn.classList.add('active-btn');
+        } else {
+          btn.classList.remove('active-btn');
+        }
+      });
+    }
+
+    aiServerButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedServerMode = btn.getAttribute('data-server-mode') || 'auto';
+        updateActiveServerButtonUI();
+      });
+    });
+
+    updateActiveServerButtonUI();
+
+    btnActivateAi.addEventListener('click', () => {
+      localStorage.setItem('gemini_api_key', selectedServerMode);
+      initChatboxState();
+      showToast(`Kết nối thành công qua ${getPrettyServerName(selectedServerMode)}!`, true);
+    });
+
+    btnAiConfigure.addEventListener('click', () => {
+      selectedServerMode = localStorage.getItem('gemini_api_key') || 'auto';
+      if (rawToAliasMap[selectedServerMode]) {
+        selectedServerMode = rawToAliasMap[selectedServerMode];
+      }
+      updateActiveServerButtonUI();
+      chatAiPlayground.style.display = 'none';
+      chatAiKeySetup.style.display = 'flex';
+      showToast("Đã chuyển sang chế độ cấu hình Server. Anh/Chị chọn Kênh rồi nhấn Xác nhận nhé!", true);
+    });
+
+    checkServerKey();
+
+    function scrollChatToBottom() {
+      chatAiMessages.scrollTop = chatAiMessages.scrollHeight;
+    }
+
+    function appendMessage(text, isUser = false) {
+      const bubble = document.createElement('div');
+      bubble.className = `chat-bubble ${isUser ? 'bubble-user' : 'bubble-bot'}`;
+      
+      if (!isUser) {
+        let formattedText = text
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+          .replace(/\*(.*?)\*/g, '<em>$1</em>')
+          .replace(/- (.*?)\n/g, '• $1<br>')
+          .replace(/\n/g, '<br>');
+        
+        formattedText = formattedText.replace(/(?:\[?Căn\s*#(\d+)\]?)/gi, (match, propId) => {
+          const linkUrl = '/chitiet?id=' + propId;
+          return `<a href="${linkUrl}" class="chat-product-link" style="display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; background: #fff3eb; color: #ea580c; border: 1px solid #ffedd5; border-radius: 6px; font-weight: 700; font-size: 12.5px; text-decoration: none; margin: 4px 2px; transition: all 0.2s; cursor: pointer;" onmouseover="this.style.background='#ffedd5'" onmouseout="this.style.background='#fff3eb'">🏡 Xem chi tiết Căn #${propId} ↗</a>`;
+        });
+        
+        bubble.innerHTML = formattedText;
+      } else {
+        bubble.textContent = text;
+      }
+
+      const suggestionsEl = document.getElementById('chatSuggestions');
+      if (suggestionsEl && suggestionsEl.parentNode === chatAiMessages) {
+        chatAiMessages.insertBefore(bubble, suggestionsEl);
+      } else {
+        chatAiMessages.appendChild(bubble);
+      }
+      scrollChatToBottom();
+      return bubble;
+    }
+
+    function appendLoader() {
+      const loader = document.createElement('div');
+      loader.className = 'chat-bubble bubble-bot';
+      loader.id = 'aiTypingLoader';
+      loader.innerHTML = `
+        <div class="typing-indicator">
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+        </div>
+      `;
+      const suggestionsEl = document.getElementById('chatSuggestions');
+      if (suggestionsEl && suggestionsEl.parentNode === chatAiMessages) {
+        chatAiMessages.insertBefore(loader, suggestionsEl);
+      } else {
+        chatAiMessages.appendChild(loader);
+      }
+      scrollChatToBottom();
+    }
+
+    function removeLoader() {
+      const loader = document.getElementById('aiTypingLoader');
+      if (loader) {
+        loader.remove();
+      }
+    }
+
+    function getWarehouseContext() {
+      let text = "Dưới đây là danh sách giỏ hàng sản phẩm nhà đất phố đang có sẵn tại Thanh Trà BĐS TP. Thủ Đức để bạn tham khảo giới thiệu đúng chuẩn cho khách:\n";
+      const activeList = propertyData.filter(p => !p.is_sold && (p.publish_status === 'published' || p.publish_status === undefined));
+      activeList.forEach(p => {
+        text += `- [Căn #${p.id}]: ${p.title}. Giá bán: ${p.priceText}, Phường: ${p.ward}, Diện tích: ${p.area}m², Số tầng: ${p.floors} tầng, Hướng: ${p.direction}. Địa chỉ: ${getPublicDisplayAddress(p)}. Mô tả ngắn: ${p.badge}.\n`;
+      });
+      return text;
+    }
+
+    async function askGeminiAPI(userQuestion) {
+      const keysList = getGeminiKeysArray();
+      const activeClientKeyString = localStorage.getItem('gemini_api_key') || buildGeminiKey || "";
+      
+      if (keysList.length === 0 && !serverHasKey) {
+        initChatboxState();
+        return;
+      }
+
+      appendLoader();
+
+      const systemInstruction = `Bạn là Trợ lý AI chuyên nghiệp và thân thiện của thương hiệu "Thanh Trà BĐS" (đại diện cho nhà môi giới Thanh Trà).
+Nhiệm vụ chính: Tư vấn môi giới, định hướng, giải đáp pháp lý về bất động sản nhà phố CHỈ tại khu vực TP. Thủ Đức, TP. Hồ Chí Minh.
+Thông tin liên hệ chính thống bắt buộc để cung cấp cho người dùng:
+- Hotline/Zalo: 0854.100.036
+- Địa chỉ văn phòng: Lò Lu, Trường Thạnh, TP. Thủ Đức
+- Email: thanhtra1996st@gmail.com
+- Link chat Zalo: https://zalo.me/0854100036
+
+Nguyên tắc trả lời:
+1. Thân thiện, tận tâm, trung thực và cực kỳ ngắn gọn, súc tích (mỗi câu trả lời không quá 3-4 câu ngắn).
+2. Khi khách hỏi tìm nơi ở hoặc tầm giá, hãy đối chiếu và đề xuất KHỚP chính xác căn nhà nào đang có sẵn trong Giỏ Hàng do Thanh Trà đang bán. Khi đề cập đến một căn cụ thể, BẮT BUỘC phải ghi mã số căn ở định dạng "[Căn #ID]" (ví dụ: [Căn #1], [Căn #15]) để hệ thống lập tức chèn liên kết xem chi tiết sản phẩm trực tiếp. Nếu không có căn trùng khít hoàn hảo, hãy giới thiệu căn gần giống nhất ở dạng "[Căn #ID]" và mời họ kết nối Hotline để Thanh Trà đi tìm thêm sản phẩm ở giỏ hàng kín khác.
+3. Luôn luôn lồng ghép khéo léo lời mời khách gọi điện/Zalo số 0854.100.036 để xem nhà trực tiếp hoặc tư vấn cụ thể.
+4. Tránh luyên thuyên lý thuyết suông.
+5. TUYỆT ĐỐI KHÔNG DÙNG CÁC TỪ NGỮ QUẢNG CÁO TỰ PHONG, KHẲNG ĐỊNH THỨ HẠNG HOẶC ĐỘC QUYỀN TRÊN NỀN TẢNG (LUẬT QUẢNG CÁO):
+   - KHÔNG bao giờ dùng từ khẳng định thứ hạng/chất lượng: "Số 1", "No.1", "Top 1", "Nhất", "Tốt nhất", "Uy tín nhất", "Hiệu quả nhất", "Chất lượng nhất", "Dẫn đầu", "Hàng đầu" hoặc các biến thể so sánh nhất.
+   - KHÔNG bao giờ dùng nhóm từ khẳng định độc quyền: "Duy nhất", "Độc nhất", "Chỉ có tại...".
+   - KHÔNG bao giờ dùng mô tả cam kết quá đà về Bất động sản: "Đẹp nhất khu vực", "Vị trí đắc địa nhất", "Giá tốt nhất thị trường", "Cam kết sinh lời cao nhất", "Sinh lời tốt nhất".
+   - Hãy ưu tiên dùng các tính từ biểu đạt khách quan, thanh lịch: "tiềm năng tốt", "vị trí thuận lợi", "mức giá cực kỳ cạnh tranh, hợp lý", "không gian sang trọng thoáng đãng", "thiết kế hiện đại chuẩn chỉnh".`;
+
+      const warehouseData = getWarehouseContext();
+
+      try {
+        const response = await fetch('/api/chat', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            userQuestion,
+            warehouseData,
+            systemInstruction,
+            localKey: activeClientKeyString
+          })
+        });
+
+        if (response.ok) {
+          const resData = await response.json();
+          removeLoader();
+          if (resData.reply) {
+            appendMessage(resData.reply, false);
+            return;
+          }
+        }
+        throw new Error("Proxy backend response is not OK");
+      } catch (error) {
+        console.warn("Máy chủ proxy local không phản hồi hoặc đang chạy tĩnh trên Hosting. Đang tự động gọi trực tiếp Google Gemini API qua Client-side key pool...", error);
+        
+        if (keysList.length > 0) {
+          let lastError = null;
+          for (let i = 0; i < keysList.length; i++) {
+            const currentKey = keysList[i];
+            try {
+              console.log(`[Info] Client-side thử gọi Gemini bằng Key ${i + 1}/${keysList.length}...`);
+              const directResponse = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${currentKey}`, {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                  contents: [
+                    {
+                      role: 'user',
+                      parts: [
+                        { text: systemInstruction + "\n\n=== DỮ LIỆU RỔ HÀNG HIỆN TẠI ===\n" + warehouseData + "\n\n=== CÂU HỎI CỦA KHÁCH HÀNG ===\n" + userQuestion }
+                      ]
+                    }
+                  ],
+                  generationConfig: {
+                    temperature: 0.7
+                  }
+                })
+              });
+
+              if (directResponse.ok) {
+                 const directData = await directResponse.json();
+                 removeLoader();
+                 if (directData.candidates?.[0]?.content?.parts?.[0]?.text) {
+                   const replyText = directData.candidates[0].content.parts[0].text;
+                   appendMessage(replyText, false);
+                   return;
+                 }
+              }
+              const errorDetails = await directResponse.json().catch(() => ({}));
+              console.error(`Direct Gemini API Key #${i + 1} error:`, errorDetails);
+              lastError = errorDetails;
+            } catch (innerError) {
+              console.error(`Client API Key #${i + 1} call error:`, innerError);
+              lastError = innerError;
+            }
+          }
+        }
+        
+        removeLoader();
+        appendMessage("Không thể nhận diện câu trả lời. Có thể các API Key của bạn đã đạt giới hạn quota hôm nay hoặc bận bách khoa. Anh/Chị vui lòng cấu hình/bổ sung thêm mã khóa API Key của riêng mình trong tiện ích Thiết lập để tiếp tục nhé!", false);
+      }
+    }
+
+    function triggerUserMessage() {
+      const text = chatInputField.value.trim();
+      if (!text) return;
+
+      appendMessage(text, true);
+      chatInputField.value = '';
+      askGeminiAPI(text);
+    }
+
+    btnSendMessage.addEventListener('click', triggerUserMessage);
+    chatInputField.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        triggerUserMessage();
+      }
+    });
+
+    chatSuggestions.addEventListener('click', (e) => {
+      const btn = e.target.closest('.suggestion-pill');
+      if (!btn) return;
+      
+      const question = btn.getAttribute('data-question');
+      appendMessage(question, true);
+      askGeminiAPI(question);
+    });
+
+    // Navigating gallery buttons
+    document.getElementById('prevBtn').onclick = () => {
+      if (images.length <= 1) return;
+      currentImgIndex = (currentImgIndex - 1 + images.length) % images.length;
+      updateGallery();
+    };
+
+    document.getElementById('nextBtn').onclick = () => {
+      if (images.length <= 1) return;
+      currentImgIndex = (currentImgIndex + 1) % images.length;
+      updateGallery();
+    };
+
+    function setupThemeToggle() {
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const themeToggleIcon = document.getElementById('themeToggleIcon');
+      if (!themeToggleBtn || !themeToggleIcon) return;
+
+      const currentTheme = localStorage.getItem('app-theme') || 'light';
+      if (currentTheme === 'dark') {
+        themeToggleIcon.textContent = '☀️';
+      } else {
+        themeToggleIcon.textContent = '🌙';
+      }
+
+      themeToggleBtn.addEventListener('click', () => {
+        const activeTheme = document.documentElement.getAttribute('data-theme') || 'light';
+        const newTheme = activeTheme === 'light' ? 'dark' : 'light';
+        
+        document.documentElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('app-theme', newTheme);
+        
+        if (newTheme === 'dark') {
+          themeToggleIcon.textContent = '☀️';
+        } else {
+          themeToggleIcon.textContent = '🌙';
+        }
+      });
+    }
+
+    window.onload = () => {
+      init();
+      setupThemeToggle();
+    };
+  </script>
+
+  <!-- ========================================================
+       MODAL GỬI NHÀ CẦN BÁN (DÀNH CHO KHÁCH HÀNG KÝ GỬI BĐS)
+       ======================================================== -->
+  <div id="submitPropertyModal" class="sp-modal-backdrop" onclick="if(event.target === this) closeSubmitPropertyModal()">
+    <div class="sp-modal-card">
+      <!-- Modal Header -->
+      <div class="sp-modal-header">
+        <div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="font-size: 20px;">🏡</span>
+            <h3 style="font-family: var(--font-serif); font-size: 19px; font-weight: 800; color: var(--text-dark); margin: 0;">Gửi Thông Tin Nhà Cần Bán</h3>
+          </div>
+          <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 4px; margin-bottom: 0;">Chỉ nhận ký gửi khu vực <strong style="color: var(--accent, #f97316);">TP. Hồ Chí Minh & Bình Dương</strong> — Bảo mật, hỗ trợ & tư vấn định giá miễn phí</p>
+        </div>
+        <button type="button" onclick="closeSubmitPropertyModal()" aria-label="Đóng cửa sổ" style="color: var(--text-muted); font-size: 24px; line-height: 1; background: none; border: none; cursor: pointer; padding: 4px 8px; border-radius: 6px;" title="Đóng">&times;</button>
+      </div>
+
+      <!-- Modal Body Form -->
+      <div class="sp-modal-body">
+        <!-- Alert box -->
+        <div id="spAlertBox" class="sp-alert-box">
+          <span id="spAlertIcon">⚠️</span>
+          <span id="spAlertText"></span>
+        </div>
+
+        <!-- Tên chủ nhà, Số điện thoại & Khu vực -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px;">
+          <div class="sp-form-group">
+            <label class="sp-label" for="spOwnerName">
+              <span>👤 Tên chủ nhà</span>
+              <span class="sp-required">*</span>
+            </label>
+            <input type="text" id="spOwnerName" class="sp-input" placeholder="Ví dụ: Nguyễn Văn A" autocomplete="name" required>
+          </div>
+
+          <div class="sp-form-group">
+            <label class="sp-label" for="spPhone">
+              <span>📞 Số điện thoại</span>
+              <span class="sp-required">*</span>
+            </label>
+            <input type="tel" id="spPhone" class="sp-input" placeholder="Ví dụ: 0912 345 678" autocomplete="tel" required>
+          </div>
+
+          <div class="sp-form-group">
+            <label class="sp-label" for="spKhuVuc">
+              <span>📍 Khu vực (Quận/Huyện)</span>
+              <span class="sp-required">*</span>
+            </label>
+            <select id="spKhuVuc" class="sp-input" required style="cursor: pointer;">
+              <option value="">-- Chọn Quận/Huyện * --</option>
+              <option value="Quận 1">Quận 1</option>
+              <option value="Quận 3">Quận 3</option>
+              <option value="Quận 4">Quận 4</option>
+              <option value="Quận 5">Quận 5</option>
+              <option value="Quận 6">Quận 6</option>
+              <option value="Quận 7">Quận 7</option>
+              <option value="Quận 8">Quận 8</option>
+              <option value="Quận 10">Quận 10</option>
+              <option value="Quận 11">Quận 11</option>
+              <option value="Quận 12">Quận 12</option>
+              <option value="Quận Bình Tân">Quận Bình Tân</option>
+              <option value="Quận Bình Thạnh">Quận Bình Thạnh</option>
+              <option value="Quận Gò Vấp">Quận Gò Vấp</option>
+              <option value="Quận Phú Nhuận">Quận Phú Nhuận</option>
+              <option value="Quận Tân Bình">Quận Tân Bình</option>
+              <option value="Quận Tân Phú">Quận Tân Phú</option>
+              <option value="TP. Thủ Đức">TP. Thủ Đức</option>
+              <option value="Khác">Khác</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Facebook link & Website / Tin đăng khác -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
+          <div class="sp-form-group">
+            <label class="sp-label" for="spFacebook">
+              <span>🌐 Link Facebook</span>
+              <span style="font-size: 11px; color: var(--text-muted); font-weight: 500;">(Tùy chọn)</span>
+            </label>
+            <input type="url" id="spFacebook" class="sp-input" placeholder="https://facebook.com/..." autocomplete="off">
+          </div>
+
+          <div class="sp-form-group">
+            <label class="sp-label" for="spWebsite">
+              <span>🔗 Website / Tin đăng khác</span>
+              <span style="font-size: 11px; color: var(--text-muted); font-weight: 500;">(Tùy chọn)</span>
+            </label>
+            <input type="url" id="spWebsite" class="sp-input" placeholder="Link tin rao bán khác (nếu có)..." autocomplete="off">
+          </div>
+        </div>
+
+        <!-- Nội dung chi tiết / mô tả căn nhà -->
+        <div class="sp-form-group">
+          <label class="sp-label" for="spContent">
+            <span>📝 Nội dung chi tiết / Mô tả căn nhà</span>
+          </label>
+          <textarea id="spContent" class="sp-textarea" rows="4" placeholder="Mô tả chi tiết: Địa chỉ / hẻm / đường, diện tích (dài x rộng), kết cấu (số tầng, phòng ngủ, WC), hướng nhà, giá mong muốn, pháp lý sổ hồng..."></textarea>
+        </div>
+
+        <!-- Upload hình ảnh (tối đa 10 ảnh) -->
+        <div class="sp-form-group">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <label class="sp-label">
+              <span>📷 Hình ảnh căn nhà & hình ảnh sổ</span>
+              <span style="font-size: 11px; color: var(--text-muted); font-weight: 500;">(Tối đa 10 ảnh)</span>
+            </label>
+            <span id="spImageCountBadge" style="font-size: 12px; font-weight: 700; color: var(--accent, #f97316); background: rgba(249, 115, 22, 0.1); padding: 2px 8px; border-radius: 99px;">0 / 10 ảnh</span>
+          </div>
+
+          <!-- Dropzone -->
+          <div id="spDropzone" class="sp-dropzone" onclick="document.getElementById('spFileInput').click()">
+            <input type="file" id="spFileInput" multiple accept="image/jpeg,image/png,image/webp,image/jpg" style="display: none;">
+            <div style="font-size: 32px; margin-bottom: 6px;">☁️</div>
+            <div style="font-size: 13.5px; font-weight: 700; color: var(--text-dark); margin-bottom: 2px;">
+              Nhấn để chọn ảnh hoặc kéo thả vào đây
+            </div>
+            <div style="font-size: 12px; color: var(--text-muted);">
+              Hình ảnh thực tế căn nhà & sổ hồng/sổ đỏ (tối đa 10 ảnh)
+            </div>
+          </div>
+
+          <!-- Previews Grid -->
+          <div id="spImagePreviews" class="sp-image-grid"></div>
+
+          <!-- Progress Bar -->
+          <div id="spProgressContainer" class="sp-progress-container">
+            <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--text-dark);">
+              <span id="spProgressText">Đang tải ảnh lên Cloudinary...</span>
+              <span id="spProgressPercent">0%</span>
+            </div>
+            <div class="sp-progress-bar-wrap">
+              <div id="spProgressBarFill" class="sp-progress-bar-fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="sp-modal-footer">
+        <button type="button" onclick="closeSubmitPropertyModal()" style="padding: 10px 18px; border-radius: 8px; border: 1px solid var(--border); background: var(--card-bg); color: var(--text-primary); font-size: 14px; font-weight: 600; cursor: pointer;">
+          Hủy
+        </button>
+        <button type="button" id="spSubmitBtn" onclick="handleSubmitPropertyForm()" class="btn-nav-submit-prop" style="padding: 11px 24px; font-size: 14px; border-radius: 8px;">
+          <span id="spSubmitBtnIcon">💾</span>
+          <span id="spSubmitBtnText">Lưu Tin & Gửi</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL THÔNG BÁO GỬI TIN BÁN NHÀ THÀNH CÔNG -->
+  <div id="submitPropertySuccessModal" class="sp-modal-backdrop" onclick="if(event.target === this) closeSubmitPropertySuccessModal()">
+    <div style="background: var(--card-bg); border-radius: 20px; width: 90%; max-width: 440px; padding: 32px 24px; text-align: center; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35); border: 1px solid var(--border); transform: scale(0.92); transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);">
+      <div style="width: 68px; height: 68px; background: rgba(34, 197, 94, 0.12); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; border: 2px solid #86efac;">
+        <span style="font-size: 32px;">🎉</span>
+      </div>
+      <h3 style="font-family: var(--font-serif); font-size: 21px; font-weight: 800; color: var(--text-dark); margin-bottom: 10px;">Gửi Tin Thành Công!</h3>
+      <p style="font-size: 15px; color: var(--text-muted); line-height: 1.6; margin-bottom: 24px; font-weight: 500;">Dạ chào anh chị, chúng em xin phép nhận thông tin và sẽ liên hệ lại sớm nhất có thể.</p>
+      <button type="button" onclick="closeSubmitPropertySuccessModal()" style="width: 100%; padding: 12px 24px; background: linear-gradient(135deg, #f97316, #ea580c); color: #ffffff; border: none; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(249, 115, 22, 0.35);">
+        Đồng ý & Đóng
+      </button>
+    </div>
+  </div>
+
+  <script src="/js/submit-property.js" defer></script>
+</body>
+</html>
