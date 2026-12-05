@@ -416,7 +416,7 @@
           let cloudName = '';
           let uploadPreset = '';
           try {
-            const cfgRes = await fetch('/api/supabase-config', { cache: 'no-store' });
+            const cfgRes = await fetch('/api/system?action=supabase-config', { cache: 'no-store' });
             if (cfgRes.ok) {
               const cfg = await cfgRes.json();
               if (cfg.cloudinaryCloudName) cloudName = cfg.cloudinaryCloudName;
@@ -1778,9 +1778,9 @@
 
           if (!shouldFallbackDirectRest) return;
 
-          // 2. Fallback: nạp cấu hình từ /api/supabase-config và gọi thẳng Supabase REST không lọc publish_status
+          // 2. Fallback: nạp cấu hình từ /api/system?action=supabase-config và gọi thẳng Supabase REST không lọc publish_status
           try {
-            const cfgRes = await fetch('/api/supabase-config', { cache: 'no-store' });
+            const cfgRes = await fetch('/api/system?action=supabase-config', { cache: 'no-store' });
             if (cfgRes.ok) {
               const cfg = await cfgRes.json();
               if (cfg.supabaseUrl && cfg.supabaseAnonKey) {
@@ -1789,17 +1789,17 @@
                 localStorage.setItem('supabase_url', supabaseUrl);
                 localStorage.setItem('supabase_anon_key', supabaseAnonKey);
               } else {
-                console.error("[Supabase Admin] /api/supabase-config trả về thiếu URL hoặc Anon Key:", {
+                console.error("[Supabase Admin] /api/system?action=supabase-config trả về thiếu URL hoặc Anon Key:", {
                   hasUrl: Boolean(cfg?.supabaseUrl),
                   hasAnonKey: Boolean(cfg?.supabaseAnonKey)
                 });
               }
             } else {
               const cfgErrText = await cfgRes.text().catch(() => '');
-              console.error("[Supabase Admin] Lỗi gọi /api/supabase-config:", { status: cfgRes.status, body: cfgErrText });
+              console.error("[Supabase Admin] Lỗi gọi /api/system?action=supabase-config:", { status: cfgRes.status, body: cfgErrText });
             }
           } catch (cfgErr) {
-            console.error("[Supabase Admin] Lỗi mạng khi gọi /api/supabase-config:", cfgErr);
+            console.error("[Supabase Admin] Lỗi mạng khi gọi /api/system?action=supabase-config:", cfgErr);
           }
 
           if (!supabaseUrl || !supabaseAnonKey) {
@@ -1865,7 +1865,7 @@
           let u = '';
           let k = '';
           try {
-            const cfgRes = await fetch('/api/supabase-config', { cache: 'no-store' });
+            const cfgRes = await fetch('/api/system?action=supabase-config', { cache: 'no-store' });
             if (cfgRes.ok) {
               const cfg = await cfgRes.json();
               if (cfg.supabaseUrl && cfg.supabaseAnonKey) {
@@ -1875,7 +1875,7 @@
                 localStorage.setItem('supabase_anon_key', k);
               }
             } else {
-              console.error("[Supabase Init] Lỗi /api/supabase-config:", cfgRes.status, await cfgRes.text().catch(() => ''));
+              console.error("[Supabase Init] Lỗi /api/system?action=supabase-config:", cfgRes.status, await cfgRes.text().catch(() => ''));
             }
           } catch (cfgErr) {
             console.error("Không thể tải cấu hình Supabase từ server:", cfgErr);
@@ -2374,7 +2374,7 @@
         }
 
         try {
-          const res = await fetch('/api/admin-login', {
+          const res = await fetch('/api/system?action=admin-login', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ password: pwd })
@@ -3887,7 +3887,7 @@
 
         if (!supabaseUrl || !supabaseAnonKey) {
           try {
-            const cfgRes = await fetch('/api/supabase-config', { cache: 'no-store' });
+            const cfgRes = await fetch('/api/system?action=supabase-config', { cache: 'no-store' });
             if (cfgRes.ok) {
               const cfg = await cfgRes.json();
               if (cfg.supabaseUrl && cfg.supabaseAnonKey) {
@@ -3898,7 +3898,7 @@
               }
             }
           } catch (cfgErr) {
-            console.error('[Cloud Persist] Lỗi nạp /api/supabase-config:', cfgErr);
+            console.error('[Cloud Persist] Lỗi nạp /api/system?action=supabase-config:', cfgErr);
           }
         }
 
@@ -4514,7 +4514,7 @@
         showToast('🤖 Đang phân tích dữ liệu thô bằng AI...', true);
         try {
           const localKey = localStorage.getItem('gemini_api_key') || '';
-          const res = await fetch('/api/analyze-raw', {
+          const res = await fetch('/api/ai?action=analyze-raw', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ rawInput, localKey })
@@ -4579,7 +4579,7 @@
         showToast('✍️ Đang nhờ AI viết mô tả...', true);
         try {
           const localKey = localStorage.getItem('gemini_api_key') || '';
-          const res = await fetch('/api/generate-desc', {
+          const res = await fetch('/api/ai?action=generate-desc', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ promptInput, localKey })
@@ -4614,7 +4614,7 @@
         const sbEl = document.getElementById('directSupabaseStat');
         const contentEl = document.getElementById('systemStorageContent');
         try {
-          const res = await fetch('/api/system-status');
+          const res = await fetch('/api/system?action=system-status');
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const data = await res.json();
           const clUsed = formatBytesHuman(data.cloudinary?.storageUsedBytes || 0);
@@ -5457,7 +5457,7 @@
           const systemInstruction = `Bạn là Trợ lý AI của Thanh Trà BĐS tại TP. Thủ Đức (Hotline/Zalo: 0854.100.036). Trả lời ngắn gọn, lịch sự, chèn mã [Căn #ID] nếu giới thiệu căn phù hợp.`;
 
           try {
-            const res = await fetch('/api/chat', {
+            const res = await fetch('/api/ai?action=chat', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({

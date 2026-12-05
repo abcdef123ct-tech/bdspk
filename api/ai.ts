@@ -1,18 +1,158 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { callGeminiWithKeyPool, generateContentWithRetry } from './_gemini.js';
 import { jsonrepair } from 'jsonrepair';
+import {
+  DEFAULT_SYSTEM_GEMINI_KEYS,
+  callGeminiWithKeyPool,
+  generateContentWithRetry
+} from './_gemini.js';
+
+function escapeControlCharactersInJson(jsonStr: string): string {
+  let result = '';
+  let insideString = false;
+  let i = 0;
+  while (i < jsonStr.length) {
+    const char = jsonStr[i];
+    if (insideString) {
+      if (char === '\\') {
+        const nextChar = jsonStr[i + 1];
+        if (
+          nextChar === '"' ||
+          nextChar === '\\' ||
+          nextChar === '/' ||
+          nextChar === 'b' ||
+          nextChar === 'f' ||
+          nextChar === 'n' ||
+          nextChar === 'r' ||
+          nextChar === 't' ||
+          nextChar === 'u'
+        ) {
+          result += char + (nextChar || '');
+          i += 2;
+          continue;
+        } else {
+          result += '\\\\';
+          i += 1;
+          continue;
+        }
+      } else if (char === '"') {
+        result += char;
+        insideString = false;
+        i += 1;
+      } else if (char === '\n') {
+        result += '\\n';
+        i += 1;
+      } else if (char === '\r') {
+        result += '\\r';
+        i += 1;
+      } else if (char === '\t') {
+        result += '\\t';
+        i += 1;
+      } else {
+        const code = char.charCodeAt(0);
+        if (code < 32) {
+          const hex = code.toString(16).padStart(4, '0');
+          result += '\\u' + hex;
+        } else {
+          result += char;
+        }
+        i += 1;
+      }
+    } else {
+      if (char === '"') {
+        insideString = true;
+      }
+      result += char;
+      i += 1;
+    }
+  }
+  return result;
+}
+
+function resolveAction(req: VercelRequest): string {
+  const explicit = String(req.query?.action || req.body?.action || '').trim().toLowerCase();
+  if (explicit) return explicit;
+  if (req.method === 'GET') return 'has-key';
+  if (req.body?.rawInput !== undefined) return 'analyze-raw';
+  if (req.body?.promptInput !== undefined) return 'generate-desc';
+  if (req.body?.userQuestion !== undefined) return 'chat';
+  return '';
+}
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
-  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
-  try {
-    const { rawInput, localKey } = req.body;
-    const apiKeyInput = localKey || process.env.GEMINI_API_KEY;
+  const action = resolveAction(req);
 
-    // Convert any literal HTML break tags from user copy-paste or web references to clean actual newlines
-    const sanitizedRawInput = (rawInput || "").replace(/<br\s*\/?>/gi, '\n');
+  switch (action) {
+    case 'has-key': {
+      return res.status(200).json({
+        hasKey: !!process.env.GEMINI_API_KEY || DEFAULT_SYSTEM_GEMINI_KEYS.length > 0
+      });
+    }
 
-    const reply = await callGeminiWithKeyPool(apiKeyInput, async (ai) => {
-      const promptInput = `Bạn là một trợ lý thông minh cao cấp cho trang web BĐS TP. Thủ Đức, là chuyên gia sáng tạo nội dung bất động sản chuyên nghiệp.
+    case 'chat': {
+      if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+      const { userQuestion, warehouseData, systemInstruction, localKey } = req.body || {};
+      const apiKeyInput = localKey || process.env.GEMINI_API_KEY;
+
+      try {
+        const reply = await callGeminiWithKeyPool(apiKeyInput, async (ai) => {
+          const prompt = `${systemInstruction}\n\n${warehouseData}\n\nCâu hỏi/Yêu cầu của khách hàng: ${userQuestion}`;
+          const response = await generateContentWithRetry(ai, {
+            model: 'gemini-2.5-flash',
+            contents: prompt
+          });
+          return response.text || '';
+        });
+
+        return res.json({ reply, provider: 'gemini' });
+      } catch (geminiError: any) {
+        const geminiErrMsg = geminiError?.message || String(geminiError);
+        console.error('[Error] Lỗi khi gọi Gemini API:', geminiErrMsg);
+        return res.status(500).json({
+          error: 'Hệ thống AI tạm thời quá tải, vui lòng thử lại sau hoặc liên hệ trực tiếp qua Fanpage.'
+        });
+      }
+    }
+
+    case 'generate-desc': {
+      if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+      try {
+        const { promptInput, localKey } = req.body || {};
+        const apiKeyInput = localKey || process.env.GEMINI_API_KEY;
+
+        const reply = await callGeminiWithKeyPool(apiKeyInput, async (ai) => {
+          const response = await generateContentWithRetry(ai, {
+            model: 'gemini-2.5-flash',
+            contents: promptInput
+          });
+          return response.text || '';
+        });
+
+        return res.json({ reply });
+      } catch (apiError: any) {
+        console.error('[Error] Generate desc proxy call failed:', apiError);
+        const errMsg = apiError?.message || String(apiError);
+        if (errMsg.includes('429') || errMsg.includes('quota') || errMsg.includes('RESOURCE_EXHAUSTED')) {
+          return res.status(429).json({
+            error: 'Hiện tại tất cả các khóa API trong nhóm đã hết lượt sử dụng miễn phí hôm nay. Vui lòng bấm vào bánh răng ⚙️ (Thiết lập) để nhập/thêm khóa dự phòng.'
+          });
+        } else if (errMsg.includes('API key not valid') || errMsg.includes('invalid')) {
+          return res.status(401).json({
+            error: 'Các khóa API của bạn không hợp lệ hoặc đã hết hạn.'
+          });
+        }
+        return res.status(500).json({ error: errMsg || 'Đã xảy ra lỗi khi xử lý dữ liệu AI!' });
+      }
+    }
+
+    case 'analyze-raw': {
+      if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+      try {
+        const { rawInput, localKey } = req.body || {};
+        const apiKeyInput = localKey || process.env.GEMINI_API_KEY;
+        const sanitizedRawInput = (rawInput || '').replace(/<br\s*\/?>/gi, '\n');
+
+        const reply = await callGeminiWithKeyPool(apiKeyInput, async (ai) => {
+          const promptInput = `Bạn là một trợ lý thông minh cao cấp cho trang web BĐS TP. Thủ Đức, là chuyên gia sáng tạo nội dung bất động sản chuyên nghiệp.
 Nhiệm vụ của bạn là nhận thông tin thô do người dùng cung cấp, lọc bỏ từ ngữ vi phạm, và:
 1. Phân tích chi tiết để bóc tách các thông số cấu trúc của bất động sản.
 2. Biên soạn một bài viết quảng cáo đăng bán (desc) chuẩn mực theo đúng quy tắc bên dưới.
@@ -96,124 +236,67 @@ Hãy trả về kết quả hoàn chỉnh dưới định dạng JSON duy nhất
 DỮ LIỆU THÔ CẦN PHÂN TÍCH:
 "${sanitizedRawInput}"`;
 
-      const response = await generateContentWithRetry(ai, {
-        model: "gemini-2.5-flash",
-        contents: promptInput,
-        config: {
-          responseMimeType: "application/json"
-        }
-      });
-      return response.text || "";
-    });
-
-    // Strip any accidental <br> tags injected by the model
-    // Using \\n instead of \n ensures we don't inject raw unescaped newlines into JSON strings
-    let cleanedReply = (reply || "").replace(/<br\s*\/?>/gi, '\\n').trim();
-    
-    // Strip any markdown code fences if present
-    if (cleanedReply.includes("```")) {
-      cleanedReply = cleanedReply.replace(/```json/gi, '').replace(/```/g, '').trim();
-    }
-
-    // Helper to escape raw control characters like tabs, carriage returns, or actual line breaks inside double-quoted string literals in JSON response
-    function escapeControlCharactersInJson(jsonStr: string): string {
-      let result = "";
-      let insideString = false;
-      let i = 0;
-      while (i < jsonStr.length) {
-        const char = jsonStr[i];
-        if (insideString) {
-          if (char === '\\') {
-            const nextChar = jsonStr[i + 1];
-            if (nextChar === '"' || nextChar === '\\' || nextChar === '/' || nextChar === 'b' || nextChar === 'f' || nextChar === 'n' || nextChar === 'r' || nextChar === 't' || nextChar === 'u') {
-              // It's a valid escape sequence! Keep it as is.
-              result += char + (nextChar || "");
-              i += 2;
-              continue;
-            } else {
-              // It's an invalid escape sequence, or a single backslash. Let's escape the backslash itself to prevent JSON parse errors.
-              result += '\\\\';
-              i += 1;
-              continue;
+          const response = await generateContentWithRetry(ai, {
+            model: 'gemini-2.5-flash',
+            contents: promptInput,
+            config: {
+              responseMimeType: 'application/json'
             }
-          } else if (char === '"') {
-            // Closing quote of the string literal
-            result += char;
-            insideString = false;
-            i += 1;
-          } else if (char === '\n') {
-            result += '\\n';
-            i += 1;
-          } else if (char === '\r') {
-            result += '\\r';
-            i += 1;
-          } else if (char === '\t') {
-            result += '\\t';
-            i += 1;
-          } else {
-            const code = char.charCodeAt(0);
-            if (code < 32) {
-              // Escape other non-printable control characters
-              const hex = code.toString(16).padStart(4, '0');
-              result += '\\u' + hex;
-            } else {
-              result += char;
-            }
-            i += 1;
-          }
-        } else {
-          if (char === '"') {
-            insideString = true;
-          }
-          result += char;
-          i += 1;
-        }
-      }
-      return result;
-    }
+          });
+          return response.text || '';
+        });
 
-    let parsed;
-    try {
-      const sanitizedReply = escapeControlCharactersInJson(cleanedReply);
-      const repaired = jsonrepair(sanitizedReply);
-      parsed = JSON.parse(repaired);
-    } catch (parseErr) {
-      // Try regex extraction of JSON block
-      const match = cleanedReply.match(/\{[\s\S]*\}/);
-      if (match) {
+        let cleanedReply = (reply || '').replace(/<br\s*\/?>/gi, '\\n').trim();
+        if (cleanedReply.includes('```')) {
+          cleanedReply = cleanedReply.replace(/```json/gi, '').replace(/```/g, '').trim();
+        }
+
+        let parsed;
         try {
-          const sanitizedMatch = escapeControlCharactersInJson(match[0]);
-          const repairedMatch = jsonrepair(sanitizedMatch);
-          parsed = JSON.parse(repairedMatch);
-        } catch (innerParseErr) {
-          console.error("JSON parse / jsonrepair failed inside match:", innerParseErr);
-          console.error("Original raw reply:", reply);
-          throw new Error("Không thể phân tích phản hồi định dạng JSON từ AI: " + (innerParseErr as Error).message);
+          const sanitizedReply = escapeControlCharactersInJson(cleanedReply);
+          const repaired = jsonrepair(sanitizedReply);
+          parsed = JSON.parse(repaired);
+        } catch (parseErr) {
+          const match = cleanedReply.match(/\{[\s\S]*\}/);
+          if (match) {
+            try {
+              const sanitizedMatch = escapeControlCharactersInJson(match[0]);
+              const repairedMatch = jsonrepair(sanitizedMatch);
+              parsed = JSON.parse(repairedMatch);
+            } catch (innerParseErr) {
+              console.error('JSON parse / jsonrepair failed inside match:', innerParseErr);
+              console.error('Original raw reply:', reply);
+              throw new Error('Không thể phân tích phản hồi định dạng JSON từ AI: ' + (innerParseErr as Error).message);
+            }
+          } else {
+            console.error('No JSON structure match found in reply:', cleanedReply);
+            throw new Error('Không tìm thấy cấu trúc JSON hợp lệ trong phản hồi của AI: ' + (parseErr as Error).message);
+          }
         }
-      } else {
-        console.error("No JSON structure match found in reply:", cleanedReply);
-        throw new Error("Không tìm thấy cấu trúc JSON hợp lệ trong phản hồi của AI: " + (parseErr as Error).message);
+
+        if (parsed.desc) {
+          parsed.desc = parsed.desc.replace(/<br\s*\/?>/gi, '\n');
+        }
+        return res.json(parsed);
+      } catch (apiError: any) {
+        console.error('[Error] Analyze proxy call completed with exception:', apiError);
+        const errMsg = apiError?.message || String(apiError);
+        if (errMsg.includes('429') || errMsg.includes('quota') || errMsg.includes('RESOURCE_EXHAUSTED')) {
+          return res.status(429).json({
+            error: 'Hiện tại tất cả các khóa API trong nhóm đã hết lượt sử dụng miễn phí hôm nay. Vui lòng bấm vào bánh răng ⚙️ (Thiết lập) để nhập/thêm khóa dự phòng.'
+          });
+        } else if (errMsg.includes('API key not valid') || errMsg.includes('invalid')) {
+          return res.status(401).json({
+            error: 'Các khóa API của bạn không hợp lệ hoặc đã hết hạn.'
+          });
+        }
+        return res.status(500).json({ error: errMsg || 'Đã xảy ra lỗi khi phân tích dữ liệu AI!' });
       }
     }
 
-    if (parsed.desc) {
-       parsed.desc = parsed.desc.replace(/<br\s*\/?>/gi, '\n');
-    }
-    res.json(parsed);
-
-  } catch (apiError: any) {
-    console.error("[Error] Analyze proxy call completed with exception:", apiError);
-    const errMsg = apiError?.message || String(apiError);
-    if (errMsg.includes("429") || errMsg.includes("quota") || errMsg.includes("RESOURCE_EXHAUSTED")) {
-      res.status(429).json({ 
-        error: "Hiện tại tất cả các khóa API trong nhóm đã hết lượt sử dụng miễn phí hôm nay. Vui lòng bấm vào bánh răng ⚙️ (Thiết lập) để nhập/thêm khóa dự phòng." 
+    default:
+      return res.status(400).json({
+        error: `Hành động AI không hợp lệ (${action || 'trống'}). Hỗ trợ: chat, analyze-raw, generate-desc, has-key.`
       });
-    } else if (errMsg.includes("API key not valid") || errMsg.includes("invalid")) {
-      res.status(401).json({ 
-        error: "Các khóa API của bạn không hợp lệ hoặc đã hết hạn." 
-      });
-    } else {
-      res.status(500).json({ error: errMsg || "Đã xảy ra lỗi khi phân tích dữ liệu AI!" });
-    }
   }
 }

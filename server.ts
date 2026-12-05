@@ -257,12 +257,13 @@ async function startServer() {
   });
 
   // Check if system/server has the Gemini API Key configured
-  app.get("/api/has-key", (req, res) => {
+  const handleHasKey = (req: any, res: any) => {
     res.json({ hasKey: !!process.env.GEMINI_API_KEY || DEFAULT_SYSTEM_GEMINI_KEYS.length > 0 });
-  });
+  };
+  app.get("/api/has-key", handleHasKey);
 
   // API router to deliver Supabase & Cloudinary configuration strictly from server environment variables
-  app.get("/api/supabase-config", (req, res) => {
+  const handleSupabaseConfig = (req: any, res: any) => {
     const mainUrl = (process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || "").trim();
     const mainKey = (process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY || "").trim();
     const nguonnhapkUrl = (process.env.NGUONNHAPK_SUPABASE_URL || mainUrl).trim();
@@ -282,14 +283,15 @@ async function startServer() {
       isConfigured: Boolean(mainUrl && mainKey),
       isCloudinaryConfigured: Boolean(cloudinaryCloudName)
     });
-  });
+  };
+  app.get("/api/supabase-config", handleSupabaseConfig);
 
   // Local in-memory cache for system status
   let cachedSystemStatus: any = null;
   let cachedSystemStatusTime = 0;
 
   // API router to retrieve system storage and database status for Cloudinary and Supabase
-  app.get("/api/system-status", async (req, res) => {
+  const handleSystemStatus = async (req: any, res: any) => {
     const now = Date.now();
     const CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
 
@@ -397,12 +399,16 @@ async function startServer() {
 
     res.setHeader("X-Cache", "MISS");
     res.json(responseData);
-  });
+  };
+  app.get("/api/system-status", handleSystemStatus);
 
   // API router to verify administrator password securely on backend side
-  app.post("/api/admin-login", (req, res) => {
+  const handleAdminLogin = (req: any, res: any) => {
     try {
-      const { password } = req.body;
+      if (req.method !== "POST") {
+        return res.status(405).json({ success: false, error: "Method not allowed" });
+      }
+      const { password } = req.body || {};
       const adminPassword = process.env.ADMIN_PASSWORD || "123456";
       if (password === adminPassword) {
         res.setHeader("Set-Cookie", "admin_logged_in=true; Path=/; Max-Age=604800; SameSite=Lax");
@@ -413,7 +419,8 @@ async function startServer() {
     } catch (e: any) {
       res.status(500).json({ success: false, error: "Đã xảy ra lỗi hệ thống khi đăng nhập!" });
     }
-  });
+  };
+  app.post("/api/admin-login", handleAdminLogin);
 
   // Helper to mask token: shows only last 4 characters
   function maskToken(token: string): string {
@@ -836,8 +843,9 @@ async function startServer() {
   });
 
   // API router to proxy Gemini Chat calls
-  app.post("/api/chat", async (req, res) => {
-    const { userQuestion, warehouseData, systemInstruction, localKey } = req.body;
+  const handleAiChat = async (req: any, res: any) => {
+    if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
+    const { userQuestion, warehouseData, systemInstruction, localKey } = req.body || {};
     const apiKeyInput = localKey || process.env.GEMINI_API_KEY;
 
     try {
@@ -858,11 +866,13 @@ async function startServer() {
         error: "Hệ thống AI tạm thời quá tải, vui lòng thử lại sau hoặc liên hệ trực tiếp qua Fanpage."
       });
     }
-  });
+  };
+  app.post("/api/chat", handleAiChat);
 
   // API router to proxy AI Description helper
-  app.post("/api/generate-desc", async (req, res) => {
-    const { promptInput, localKey } = req.body;
+  const handleGenerateDesc = async (req: any, res: any) => {
+    if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
+    const { promptInput, localKey } = req.body || {};
     const apiKeyInput = localKey || process.env.GEMINI_API_KEY;
 
     try {
@@ -876,13 +886,25 @@ async function startServer() {
 
       return res.json({ reply, provider: "gemini" });
     } catch (apiError: any) {
-      return res.status(500).json({ error: "Lỗi tạo bài viết AI: " + (apiError?.message || String(apiError)) });
+      const errMsg = apiError?.message || String(apiError);
+      if (errMsg.includes("429") || errMsg.includes("quota") || errMsg.includes("RESOURCE_EXHAUSTED")) {
+        return res.status(429).json({
+          error: "Hiện tại tất cả các khóa API trong nhóm đã hết lượt sử dụng miễn phí hôm nay. Vui lòng bấm vào bánh răng ⚙️ (Thiết lập) để nhập/thêm khóa dự phòng."
+        });
+      } else if (errMsg.includes("API key not valid") || errMsg.includes("invalid")) {
+        return res.status(401).json({
+          error: "Các khóa API của bạn không hợp lệ hoặc đã hết hạn."
+        });
+      }
+      return res.status(500).json({ error: "Lỗi tạo bài viết AI: " + errMsg });
     }
-  });
+  };
+  app.post("/api/generate-desc", handleGenerateDesc);
 
   // API router to analyze raw input data and extract structured parameters + copywriting
-  app.post("/api/analyze-raw", async (req, res) => {
-    const { rawInput, localKey } = req.body;
+  const handleAnalyzeRaw = async (req: any, res: any) => {
+    if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
+    const { rawInput, localKey } = req.body || {};
     const apiKeyInput = localKey || process.env.GEMINI_API_KEY;
     // Convert any literal HTML break tags from user copy-paste or web references to clean actual newlines
     const sanitizedRawInput = (rawInput || "").replace(/<br\s*\/?>/gi, '\n');
@@ -913,18 +935,24 @@ Yêu cầu bóc tách các thông số cụ thể:
 Yêu cầu biên soạn bài viết quảng cáo (desc):
 Bạn phải tuân thủ nghiêm ngặt các quy tắc sau:
 
-1. CẤU TRÚC BÀI VIẾT (BẮT BUỘC SỬ DỤNG KÝ TỰ XUỐNG DÒNG '\n' ĐỂ CHIA DÒNG CỤ THỂ):
-Bạn bắt buộc phải trình bày nội dung bài viết dưới dạng có xuống dòng rõ ràng bằng ký tự '\n' cho từng dòng y hệt như cấu trúc dưới đây. Mỗi ý, mỗi thông tin hoặc mỗi gạch đầu dòng phải nằm trên một dòng riêng biệt. KHÔNG được gộp tất cả các dòng thành một đoạn văn duy nhất liền dòng.
+⚠️ QUY TẮC MÔ TẢ (DESC) CỰC KỲ QUAN TRỌNG:
+- Chỉ dùng thông tin có thật trong dữ liệu thô.
+- Trường nào không có hoặc không rõ (hướng nhà, pháp lý, v.v.) thì BỎ HẲN dòng đó, tuyệt đối KHÔNG ghi 'không xác định' hay 'đang cập nhật'.
+- Không thêm chi tiết về sân, nội thất, tiện ích nếu dữ liệu thô không nhắc tới.
+
+1. CẤU TRÚC BÀI VIẾT (BẮT BUỘC SỬ DỤNG KÝ TỰ XUỐNG DÒNG '\\n' ĐỂ CHIA DÒNG CỤ THỂ):
+Bạn bắt buộc phải trình bày nội dung bài viết dưới dạng có xuống dòng rõ ràng bằng ký tự '\\n' cho từng dòng y hệt như cấu trúc dưới đây. Mỗi ý, mỗi thông tin hoặc mỗi gạch đầu dòng phải nằm trên một dòng riêng biệt. KHÔNG được gộp tất cả các dòng thành một đoạn văn duy nhất liền dòng.
 - Tiêu đề: VIẾT HOA TOÀN BỘ, bắt đầu bằng icon (🔥), tóm tắt điểm nhấn (như loại hình, vị trí, diện tích, giá).
 - Mục 1: THÔNG SỐ & GIÁ BÁN:
   + Dòng chữ: THÔNG SỐ & GIÁ BÁN:
-  + Dòng tiếp theo: Vị trí tại phường [Tên Phường, ví dụ: Long Phước], TP. Thủ Đức.
-  + Dòng tiếp theo: - Diện tích đất [Diện tích]m2.
-  + Dòng tiếp theo: - Kết cấu gồm [Số tầng] tầng, thiết kế [Số PN] phòng ngủ và [Số WC] phòng vệ sinh.
-  + Dòng tiếp theo: - Hướng nhà: [Hướng nhà]. Giá bán: [Giá] tỷ đồng.
-- Mục 2: HIỆN TRẠNG:
+  + Dòng tiếp theo (nếu có vị trí): Vị trí tại phường [Tên Phường, ví dụ: Long Phước], TP. Thủ Đức.
+  + Dòng tiếp theo (nếu có diện tích): - Diện tích đất [Diện tích]m2.
+  + Dòng tiếp theo (nếu có nhà): - Kết cấu gồm [Số tầng] tầng, thiết kế [Số PN] phòng ngủ và [Số WC] phòng vệ sinh.
+  + Dòng tiếp theo (nếu có hướng nhà): - Hướng nhà: [Hướng nhà]. (NẾU KHÔNG CÓ HOẶC KHÔNG RÕ: BỎ HẲN).
+  + Dòng tiếp theo (nếu có giá): Giá bán: [Giá] tỷ đồng.
+- Mục 2: HIỆN TRẠNG (Chỉ liệt kê các đặc điểm thực sự có trong dữ liệu thô. BỎ HẲN pháp lý nếu không rõ):
   + Dòng chữ: HIỆN TRẠNG:
-  + Sử dụng các dòng tiếp theo, mỗi dòng bắt đầu bằng dấu trừ '-' để liệt kê: thiết kế, nội thất, hạ tầng giao thông đường xá, pháp lý minh bạch...
+  + Sử dụng các dòng tiếp theo, mỗi dòng bắt đầu bằng dấu trừ '-' để liệt kê các đặc điểm có thật trong dữ liệu thô.
 - Kết bài: Dòng tiếp theo: Quý khách hàng quan tâm đến tài sản này vui lòng liên hệ để nhận thêm chi tiết và sắp xếp lịch xem nhà/đất.
 👉 CHÚ Ý QUAN TRỌNG: Tuyệt đối KHÔNG ĐƯỢC ghi thêm bất kỳ thông tin liên hệ, số điện thoại, zalo, email, hoặc địa chỉ văn phòng của Thanh Trà BĐS ở cuối bài viết. Hãy kết thúc chính xác ở câu kêu gọi hành động phía trên.
 👉 BẢO MẬT & LỌC THÔNG TIN NGUỒN: Tuyệt đối loại bỏ URL/link nguồn, số điện thoại cá nhân/môi giới, tên môi giới/CTV/chủ gửi, phần trăm hoa hồng/phí môi giới, mã nguồn nội bộ/ghi chú nội bộ và tọa độ GPS khỏi cả "title" lẫn "desc".
@@ -933,9 +961,9 @@ Bạn bắt buộc phải trình bày nội dung bài viết dưới dạng có 
 - CẤM: Tuyệt đối không dùng các từ ngữ khẳng định tuyệt đối hoặc mang tính cường điệu như: "tốt nhất", "đẹp nhất", "hiếm nhất", "số 1", "đỉnh nhất", "duy nhất", "hoàn hảo", "đẳng cấp nhất", "siêu phẩm".
 - KHUYẾN KHÍCH: Sử dụng từ ngữ trung lập, khách quan như: "đắc địa", "tiềm năng", "hiện đại", "thuận tiện", "thông thoáng", "nổi bật", "phù hợp cho nhu cầu ở hoặc kinh doanh", "thiết kế chỉn chu".
 - TRÌNH BÀY HÌNH THỨC:
-  + BẮT BUỘC xuống dòng bằng kí tự '\n' cho từng thông số, từng dòng như hướng dẫn ở trên để bài viết đẹp mắt, dễ đọc.
-  + Tuyệt đối KHÔNG dùng ký tự xuống dòng kép (\n\n) để tạo khoảng trống dòng trống giữa các dòng. Hãy dùng đúng một ký tự '\n' duy nhất để xuống dòng viết tiếp ngay dòng dưới để các dòng nằm khít nhau nhưng vẫn xuống dòng đẹp đẽ.
-  + TUYỆT ĐỐI KHÔNG sử dụng hay chèn thẻ HTML '<br>' hoặc bất kỳ thẻ HTML nào trong nội dung "desc" mà bạn biên soạn. Hãy chỉ dùng ký tự xuống dòng thực tế '\n' thông thường để đổi dòng.
+  + BẮT BUỘC xuống dòng bằng kí tự '\\n' cho từng thông số, từng dòng như hướng dẫn ở trên để bài viết đẹp mắt, dễ đọc.
+  + Tuyệt đối KHÔNG dùng ký tự xuống dòng kép (\\n\\n) để tạo khoảng trống dòng trống giữa các dòng. Hãy dùng đúng một ký tự '\\n' duy nhất để xuống dòng viết tiếp ngay dòng dưới để các dòng nằm khít nhau nhưng vẫn xuống dòng đẹp đẽ.
+  + TUYỆT ĐỐI KHÔNG sử dụng hay chèn thẻ HTML '<br>' hoặc bất kỳ thẻ HTML nào trong nội dung "desc" mà bạn biên soạn. Hãy chỉ dùng ký tự xuống dòng thực tế '\\n' thông thường để đổi dòng.
   + Không được đưa số nhà cụ thể hay số hẻm riêng tư chi tiết vào nội dung bài viết quảng cáo (trừ khi có yêu cầu riêng). Chỉ đăng thông tin chung về khu vực/đường phố.
   + Không sử dụng tiêu đề "Ưu điểm" hay "Ưu điểm nổi bật". Thay vào đó hãy đặt tên phần là "HIỆN TRẠNG" đúng theo yêu cầu.
 
@@ -962,7 +990,7 @@ Hãy trả về kết quả hoàn chỉnh dưới định dạng JSON duy nhất
   "direction": "...",
   "legal": "...",
   "badge": "...",
-  "desc": "THÔNG SỐ & GIÁ BÁN:\nVị trí tại phường [Tên Phường], TP. Thủ Đức.\n- Diện tích đất [Diện Tích]m2.\n- Kết cấu gồm [Số Tầng] tầng, thiết kế [Số PN] phòng ngủ và [Số WC] phòng vệ sinh.\n- Hướng nhà: [Hướng Nhà]. Giá bán: [Giá] tỷ đồng.\nHIỆN TRẠNG:\n- [Ý hiện trạng 1]\n- [Ý hiện trạng 2]\n- [Ý hiện trạng 3]\n- [Ý hiện trạng 4]\n- [Ý hiện trạng 5]\nQuý khách hàng quan tâm đến tài sản này vui lòng liên hệ để nhận thêm chi tiết và sắp xếp lịch xem nhà/đất."
+  "desc": "THÔNG SỐ & GIÁ BÁN:\\nVị trí tại phường [Tên Phường], TP. Thủ Đức.\\n- Diện tích đất [Diện Tích]m2.\\n- Kết cấu gồm [Số Tầng] tầng, thiết kế [Số PN] phòng ngủ và [Số WC] phòng vệ sinh.\\n- Hướng nhà: [Hướng Nhà]. Giá bán: [Giá] tỷ đồng.\\nHIỆN TRẠNG:\\n- [Ý hiện trạng 1]\\n- [Ý hiện trạng 2]\\n- [Ý hiện trạng 3]\\n- [Ý hiện trạng 4]\\n- [Ý hiện trạng 5]\\nQuý khách hàng quan tâm đến tài sản này vui lòng liên hệ để nhận thêm chi tiết và sắp xếp lịch xem nhà/đất."
 }
 
 DỮ LIỆU THÔ CẦN PHÂN TÍCH:
@@ -1008,10 +1036,47 @@ DỮ LIỆU THÔ CẦN PHÂN TÍCH:
       if (parsed.desc) {
          parsed.desc = parsed.desc.replace(/<br\s*\/?>/gi, '\n');
       }
-      res.json(parsed);
+      return res.json(parsed);
     } catch (apiError: any) {
-      console.error("[Error] Gemini bóc tách dữ liệu lỗi:", apiError?.message || apiError);
-      return res.status(500).json({ error: "Lỗi phân tích dữ liệu AI: " + (apiError?.message || String(apiError)) });
+      const errMsg = apiError?.message || String(apiError);
+      console.error("[Error] Gemini bóc tách dữ liệu lỗi:", errMsg);
+      if (errMsg.includes("429") || errMsg.includes("quota") || errMsg.includes("RESOURCE_EXHAUSTED")) {
+        return res.status(429).json({
+          error: "Hiện tại tất cả các khóa API trong nhóm đã hết lượt sử dụng miễn phí hôm nay. Vui lòng bấm vào bánh răng ⚙️ (Thiết lập) để nhập/thêm khóa dự phòng."
+        });
+      } else if (errMsg.includes("API key not valid") || errMsg.includes("invalid")) {
+        return res.status(401).json({
+          error: "Các khóa API của bạn không hợp lệ hoặc đã hết hạn."
+        });
+      }
+      return res.status(500).json({ error: "Lỗi phân tích dữ liệu AI: " + errMsg });
+    }
+  };
+  app.post("/api/analyze-raw", handleAnalyzeRaw);
+
+  // Unified AI router mirroring api/ai.ts
+  app.all("/api/ai", async (req, res) => {
+    const explicit = String(req.query?.action || req.body?.action || "").trim().toLowerCase();
+    const action = explicit || (
+      req.method === "GET" ? "has-key" :
+      req.body?.rawInput !== undefined ? "analyze-raw" :
+      req.body?.promptInput !== undefined ? "generate-desc" :
+      req.body?.userQuestion !== undefined ? "chat" : ""
+    );
+
+    switch (action) {
+      case "has-key":
+        return handleHasKey(req, res);
+      case "chat":
+        return handleAiChat(req, res);
+      case "generate-desc":
+        return handleGenerateDesc(req, res);
+      case "analyze-raw":
+        return handleAnalyzeRaw(req, res);
+      default:
+        return res.status(400).json({
+          error: `Hành động AI không hợp lệ (${action || "trống"}). Hỗ trợ: chat, analyze-raw, generate-desc, has-key.`
+        });
     }
   });
  
@@ -1872,6 +1937,26 @@ Sitemap: ${SITE_URL}/sitemap.xml`;
   app.get("/sitemap.xml", getSitemapXmlHandler);
   app.get("/robots.txt", getRobotsTxtHandler);
   app.get("/api/robots", getRobotsTxtHandler);
+
+  // Unified system router mirroring api/system.ts
+  app.all("/api/system", async (req, res) => {
+    const action = String(req.query?.action || req.body?.action || "").trim().toLowerCase();
+    switch (action) {
+      case "admin-login":
+        return handleAdminLogin(req, res);
+      case "supabase-config":
+        return handleSupabaseConfig(req, res);
+      case "system-status":
+      case "status":
+        return handleSystemStatus(req, res);
+      case "robots":
+        return getRobotsTxtHandler(req, res);
+      default:
+        return res.status(400).json({
+          error: `Hành động hệ thống không hợp lệ (${action || "trống"}). Hỗ trợ: admin-login, supabase-config, system-status, robots.`
+        });
+    }
+  });
 
   // Đảm bảo tất cả các route /api/* trả về JSON, không bao giờ rơi vào SPA fallback HTML
   app.use("/api/*", (req, res) => {

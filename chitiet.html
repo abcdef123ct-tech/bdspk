@@ -2641,7 +2641,7 @@
       let supabaseUrl = '';
       let apiKey = '';
       try {
-        const cfgRes = await fetch('/api/supabase-config', { cache: 'no-store' });
+        const cfgRes = await fetch('/api/system?action=supabase-config', { cache: 'no-store' });
         if (cfgRes.ok) {
           const cfg = await cfgRes.json();
           supabaseUrl = (cfg.supabaseUrl || '').trim();
@@ -3784,7 +3784,7 @@
         return;
       }
       try {
-        const res = await fetch('/api/has-key');
+        const res = await fetch('/api/ai?action=has-key');
         if (res.ok) {
           const data = await res.json();
           serverHasKey = !!data.hasKey;
@@ -4004,7 +4004,7 @@ Nguyên tắc trả lời:
       const warehouseData = getWarehouseContext();
 
       try {
-        const response = await fetch('/api/chat', {
+        const response = await fetch('/api/ai?action=chat', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json'

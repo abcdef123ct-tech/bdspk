@@ -25,7 +25,7 @@
   // Khởi tạo và nạp cấu hình từ server
   async function initConfig() {
     try {
-      const res = await fetch('/api/supabase-config', { cache: 'no-store' });
+      const res = await fetch('/api/system?action=supabase-config', { cache: 'no-store' });
       if (res.ok) {
         const data = await res.json();
         if (data.nguonnhapkUrl) config.nguonnhapkUrl = data.nguonnhapkUrl;
@@ -36,7 +36,7 @@
         if (data.cloudinaryUploadPreset) config.cloudinaryUploadPreset = data.cloudinaryUploadPreset;
       }
     } catch (e) {
-      console.warn('Không thể tải cấu hình từ /api/supabase-config:', e);
+      console.warn('Không thể tải cấu hình từ /api/system?action=supabase-config:', e);
     }
 
     // Khởi tạo Supabase Client riêng cho Nguồn Nhà khi đã có cấu hình mới

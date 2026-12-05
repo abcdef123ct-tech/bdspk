@@ -17,7 +17,15 @@
     { "source": "/chitiet/:slug", "destination": "/chitiet.html" },
     { "source": "/:path(chitiet.html)", "destination": "/chitiet.html" },
     { "source": "/sitemap.xml", "destination": "/api/sitemap" },
-    { "source": "/robots.txt", "destination": "/api/robots" },
+    { "source": "/robots.txt", "destination": "/api/system?action=robots" },
+    { "source": "/api/robots", "destination": "/api/system?action=robots" },
+    { "source": "/api/admin-login", "destination": "/api/system?action=admin-login" },
+    { "source": "/api/supabase-config", "destination": "/api/system?action=supabase-config" },
+    { "source": "/api/system-status", "destination": "/api/system?action=system-status" },
+    { "source": "/api/has-key", "destination": "/api/ai?action=has-key" },
+    { "source": "/api/chat", "destination": "/api/ai?action=chat" },
+    { "source": "/api/generate-desc", "destination": "/api/ai?action=generate-desc" },
+    { "source": "/api/analyze-raw", "destination": "/api/ai?action=analyze-raw" },
     { "source": "/((?!api|.*\\..*).*)", "destination": "/index.html" }
   ],
   "headers": [
